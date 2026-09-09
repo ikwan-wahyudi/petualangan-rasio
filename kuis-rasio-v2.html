@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Ular Tangga Rasio - Kuis Formatif Matematika Kelas VI</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Fredoka -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 40%, #fef3c7 100%);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .font-display {
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Snakes and Ladders Board Container (Strict 1:1 Square) */
+        .board-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-width: min(100%, calc(100vh - 140px));
+            max-height: min(100%, calc(100vh - 140px));
+            aspect-ratio: 1 / 1;
+            margin: auto;
+        }
+
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(10, 1fr);
+            width: 100%;
+            height: 100%;
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 3px solid #1e293b;
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .cell {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1px 3px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            user-select: none;
+        }
+
+        /* Difficulty Color Themes */
+        .cell-easy { background-color: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+        .cell-medium { background-color: #fef9c3; color: #a16207; border: 1px solid #fef08a; }
+        .cell-hard { background-color: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; }
+        .cell-finish { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #ffffff; }
+        .cell-start { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #ffffff; }
+
+        /* Player Pawn Tokens */
+        .pawn-container {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            padding: 1px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .pawn {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1.5px solid #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            user-select: none;
+        }
+
+        .pawn-active {
+            transform: scale(1.3);
+            animation: pulse-pawn 1.2s infinite alternate;
+            z-index: 20;
+        }
+
+        @keyframes pulse-pawn {
+            0% { transform: scale(1.15); box-shadow: 0 0 0 0 rgba(255,255,255,0.8); }
+            100% { transform: scale(1.4); box-shadow: 0 0 0 5px rgba(255,255,255,0); }
+        }
+
+        /* Dice Visual Effects */
+        .dice-box {
+            width: 44px;
+            height: 44px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: inset 0 -3px 0 #cbd5e1, 0 4px 8px rgba(0,0,0,0.15);
+            border: 2px solid #e2e8f0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            padding: 4px;
+            gap: 1px;
+            margin: 0 auto;
+        }
+
+        .dice-dot {
+            background-color: #0f172a;
+            border-radius: 50%;
+            visibility: hidden;
+        }
+
+        .dice-rolling {
+            animation: spin-dice 0.4s ease-in-out infinite;
+        }
+
+        @keyframes spin-dice {
+            0% { transform: rotate(0deg) scale(0.95); }
+            50% { transform: rotate(180deg) scale(1.05); }
+            100% { transform: rotate(360deg) scale(0.95); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    </style>
+</head>
+<body class="flex flex-col h-screen text-slate-800 overflow-hidden">
+
+    <!-- HEADER WITH INTEGRATED LEADERBOARD -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-indigo-100 py-1.5 px-4 flex-shrink-0">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            
+            <!-- Title Section -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <div class="w-8 h-8 bg-gradient-to-tr from-amber-500 via-rose-500 to-indigo-600 rounded-xl flex items-center justify-center text-white shadow-xs">
+                    <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm font-black font-display text-slate-900 leading-tight">
+                        Petualangan Ular Tangga Rasio
+                    </h1>
+                    <p class="text-[10px] text-indigo-600 font-bold">
+                        Kuis Formatif Konsep Rasio Matematika Kelas VI SD
+                    </p>
+                </div>
+            </div>
+
+            <!-- HEADER LEADERBOARD -->
+            <div class="hidden md:flex items-center gap-1.5 px-3 py-1 bg-slate-100/80 rounded-xl border border-slate-200/80 overflow-x-auto">
+                <div class="flex items-center gap-1 text-[10px] font-bold text-amber-600 pr-1.5 border-r border-slate-300 flex-shrink-0">
+                    <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-500"></i>
+                    <span>Peringkat:</span>
+                </div>
+                <div id="headerLeaderboard" class="flex items-center gap-1.5 flex-nowrap">
+                    <!-- Dynamic Team Badges loaded by JS -->
+                </div>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <button onclick="toggleSetupModal()" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-bold transition flex items-center gap-1 border border-indigo-200">
+                    <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                    <span>Kelompok</span>
+                </button>
+                <button onclick="resetGame()" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-xs font-bold transition flex items-center gap-1 border border-rose-200">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span>Reset</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER (SINGLE SCREEN NO SCROLL) -->
+    <main class="max-w-7xl mx-auto p-2 flex-grow w-full h-[calc(100vh-75px)] overflow-hidden">
+        
+        <div class="grid grid-cols-12 gap-3 h-full items-stretch">
+
+            <!-- SISI KIRI: PAPAN ULAR TANGGA (7 Cols) -->
+            <div class="col-span-7 h-full flex flex-col justify-center items-center overflow-hidden">
+                <div class="glass-panel p-2 rounded-2xl w-full h-full flex flex-col justify-between items-center border border-white">
+                    
+                    <!-- Board Difficulty Legend Header -->
+                    <div class="flex items-center justify-between w-full px-1 text-[11px] font-bold flex-shrink-0">
+                        <div class="flex items-center gap-1 text-slate-800">
+                            <i data-lucide="map" class="w-4 h-4 text-indigo-600"></i>
+                            <span class="font-display">Papan 100 Petak</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-[10px]">
+                            <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">🟢 Mudah</span>
+                            <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">🟡 Sedang</span>
+                            <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300">🔴 Sukar</span>
+                        </div>
+                    </div>
+
+                    <!-- Board Container (Strict Square Aspect Ratio with Matching SVG overlay) -->
+                    <div class="board-container flex-grow my-auto flex items-center justify-center">
+                        <div class="relative w-full h-full">
+                            <div id="boardGrid" class="board-grid"></div>
+                            <svg id="boardSvg" class="absolute inset-0 w-full h-full pointer-events-none z-5" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+                        </div>
+                    </div>
+
+                    <!-- Footnote / Instructions -->
+                    <div class="text-[10px] text-slate-500 font-semibold flex items-center justify-center gap-2 flex-shrink-0">
+                        <span>🪜 Tangga: Naik</span>
+                        <span>•</span>
+                        <span>🐍 Ular: Turun</span>
+                        <span>•</span>
+                        <span>💥 Petak Sama: Mundur 3 petak</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SISI KANAN: GILIRAN, SOAL KUIS, DAN DADU (5 Cols) -->
+            <div class="col-span-5 h-full flex flex-col justify-between space-y-2 overflow-hidden">
+
+                <!-- CARD 1: GILIRAN BERMAIN -->
+                <div id="turnCard" class="glass-panel p-2.5 rounded-2xl border-2 border-indigo-200 flex-shrink-0">
+                    <div class="flex items-center justify-between pb-1 border-b border-slate-200">
+                        <div>
+                            <span class="text-[9px] font-extrabold uppercase tracking-widest text-indigo-600 block">Giliran Saat Ini</span>
+                            <h2 id="activeTeamName" class="text-sm font-black font-display text-slate-900 flex items-center gap-1.5 mt-0.5">
+                                <span id="activeTeamBadge" class="text-base">🦁</span>
+                                Kelompok 1
+                            </h2>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[9px] font-bold text-slate-400 block uppercase">Posisi Petak</span>
+                            <span id="activeTeamCell" class="text-lg font-black font-display text-indigo-700">1</span>
+                        </div>
+                    </div>
+
+                    <div id="turnStatusBox" class="mt-1 bg-indigo-50 border border-indigo-200 rounded-xl p-1.5 flex items-start gap-1.5 text-[10px] font-semibold text-indigo-950">
+                        <i data-lucide="info" class="w-3.5 h-3.5 text-indigo-600 flex-shrink-0 mt-0.5"></i>
+                        <span id="turnStatusText">Klik <strong>TAMPILKAN SOAL KUIS</strong> untuk memulai giliran!</span>
+                    </div>
+                </div>
+
+                <!-- CARD 2: SOAL KUIS FORMATIF -->
+                <div class="glass-panel p-3 rounded-2xl border border-white flex-grow flex flex-col justify-between overflow-hidden">
+                    <div class="flex items-center justify-between flex-shrink-0 mb-1">
+                        <div class="flex items-center gap-1.5">
+                            <span class="p-1 bg-amber-100 text-amber-800 rounded-lg">
+                                <i data-lucide="help-circle" class="w-4 h-4"></i>
+                            </span>
+                            <h3 class="font-bold font-display text-slate-900 text-xs">Soal Kuis Formatif</h3>
+                        </div>
+                        
+                        <div class="flex items-center gap-2">
+                            <!-- TIMER UI BADGE -->
+                            <div id="timerContainer" class="hidden flex items-center gap-1 font-mono font-black text-xs text-amber-800 bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-700"></i>
+                                <span id="timerText">20s</span>
+                            </div>
+
+                            <span id="difficultyBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                Level: Mudah
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- REVEAL BUTTON -->
+                    <div id="revealQuestionBox" class="my-auto text-center py-4">
+                        <button onclick="revealQuestion()" id="btnReveal" class="w-full py-3.5 px-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:to-pink-700 text-white font-black font-display text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="eye" class="w-4 h-4 animate-pulse"></i>
+                            <span>TAMPILKAN SOAL KUIS</span>
+                        </button>
+                    </div>
+
+                    <!-- QUESTION CONTENT AREA -->
+                    <div id="questionArea" class="hidden flex-col justify-between h-full space-y-2 overflow-hidden">
+                        
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex-shrink-0">
+                            <p id="questionCategory" class="text-[9px] font-extrabold uppercase tracking-wider text-indigo-600 mb-0.5">
+                                Kategori: Notasi Rasio
+                            </p>
+                            <p id="questionText" class="text-xs font-bold text-slate-800 leading-snug">
+                                Loading soal...
+                            </p>
+                        </div>
+
+                        <!-- Answer Options Grid -->
+                        <div id="answersGrid" class="grid grid-cols-1 gap-1.5 flex-grow justify-center">
+                            <!-- Dynamic Options -->
+                        </div>
+
+                        <!-- Answer Feedback -->
+                        <div id="answerFeedback" class="hidden p-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 flex-shrink-0">
+                            <i id="feedbackIcon" class="w-4 h-4 flex-shrink-0"></i>
+                            <span id="feedbackText">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3: DADU & AKSI JALAN -->
+                <div class="glass-panel p-2 rounded-2xl border border-white text-center space-y-1.5 flex-shrink-0">
+                    <div class="flex items-center justify-between text-left">
+                        <div>
+                            <h4 class="font-bold font-display text-slate-900 text-xs">Lempar Dadu</h4>
+                            <p class="text-[9px] text-slate-500">Dadu 6 = Berhak Main Lagi!</p>
+                        </div>
+                        
+                        <div id="diceBox" class="dice-box">
+                            <div class="dice-dot"></div><div class="dice-dot"></div><div class="dice-dot"></div>
+                            <div class="dice-dot"></div><div class="dice-dot"></div><div class="dice-dot"></div>
+                            <div class="dice-dot"></div><div class="dice-dot"></div><div class="dice-dot"></div>
+                        </div>
+                    </div>
+
+                    <button id="btnRollDice" onclick="rollDiceAction()" disabled class="w-full py-2 px-3 bg-slate-300 text-slate-500 font-black font-display text-xs rounded-xl transition shadow-xs flex items-center justify-center gap-1.5 cursor-not-allowed">
+                        <i data-lucide="dices" class="w-4 h-4"></i>
+                        <span id="btnRollText">Kocok Dadu</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER WITH CREDIT -->
+    <footer class="bg-white/80 backdrop-blur-xs border-t border-indigo-100 py-1 text-center text-[11px] font-semibold text-slate-600 flex-shrink-0">
+        Disusun oleh: <span class="font-bold text-indigo-700">Ikwan Wahyudi, S.Pd., M.Pd.</span>
+    </footer>
+
+    <!-- MODAL SETUP JUMLAH KELOMPOK -->
+    <div id="setupModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-2xl p-5 max-w-sm w-full space-y-4 shadow-2xl border border-slate-100">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                <h3 class="font-bold font-display text-slate-900 text-base flex items-center gap-1.5">
+                    <i data-lucide="settings" class="w-4 h-4 text-indigo-600"></i>
+                    Pengaturan Kelompok
+                </h3>
+                <button onclick="toggleSetupModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-xs font-bold text-slate-600 block">Pilih Jumlah Kelompok:</label>
+                <div class="grid grid-cols-4 gap-2">
+                    <button onclick="selectGroupCount(2)" id="btnGroup2" class="group-btn p-2 border-2 rounded-xl font-black font-display text-center transition text-xs">2</button>
+                    <button onclick="selectGroupCount(3)" id="btnGroup3" class="group-btn p-2 border-2 rounded-xl font-black font-display text-center transition text-xs">3</button>
+                    <button onclick="selectGroupCount(4)" id="btnGroup4" class="group-btn p-2 border-2 rounded-xl font-black font-display text-center transition text-xs active">4</button>
+                    <button onclick="selectGroupCount(5)" id="btnGroup5" class="group-btn p-2 border-2 rounded-xl font-black font-display text-center transition text-xs">5</button>
+                </div>
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="text-xs font-bold text-slate-600 block">Nama Kelompok:</label>
+                <div id="groupInputsContainer" class="space-y-1.5 max-h-[140px] overflow-y-auto"></div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button onclick="toggleSetupModal()" class="px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
+                <button onclick="applyGroupSetup()" class="px-4 py-1.5 bg-indigo-600 text-white font-bold font-display text-xs rounded-lg hover:bg-indigo-700 transition shadow-sm">Simpan & Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PEMENANG -->
+    <div id="victoryModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl border border-amber-200">
+            <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
+                <i data-lucide="trophy" class="w-8 h-8"></i>
+            </div>
+
+            <div class="space-y-1">
+                <span class="text-[10px] font-black uppercase tracking-widest text-amber-600">SELAMAT & SUKSES!</span>
+                <h2 id="winnerTitle" class="text-xl font-black font-display text-slate-900">
+                    Kelompok 1 Menang!
+                </h2>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Telah mencapai petak 100 dan menguasai Konsep Rasio Matematika Kelas VI!
+                </p>
+            </div>
+
+            <button onclick="resetGame(); toggleVictoryModal(false);" class="w-full py-3 bg-gradient-to-r from-amber-500 to-indigo-600 text-white font-black font-display text-xs rounded-xl shadow-md hover:shadow-lg transition">
+                Mainkan Lagi Bersama Kelas 🚀
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* ============================================================
+           0. SOUND ENGINE (WEB AUDIO API SYNTHESIS)
+           =========================================================== */
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'dice') {
+                for (let i = 0; i < 4; i++) {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(150 + Math.random() * 100, now + i * 0.05);
+                    gain.gain.setValueAtTime(0.1, now + i * 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.05 + 0.04);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + i * 0.05);
+                    osc.stop(now + i * 0.05 + 0.04);
+                }
+            } else if (type === 'correct') {
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    gain.gain.setValueAtTime(0.2, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.08 + 0.15);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.15);
+                });
+            } else if (type === 'wrong') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.exponentialRampToValueAtTime(110, now + 0.3);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'ladder') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(300, now);
+                osc.frequency.exponentialRampToValueAtTime(800, now + 0.4);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.4);
+            } else if (type === 'snake') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(600, now);
+                osc.frequency.exponentialRampToValueAtTime(180, now + 0.4);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.4);
+            } else if (type === 'victory') {
+                const arpeggio = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                arpeggio.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                    gain.gain.setValueAtTime(0.25, now + idx * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.1 + 0.2);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.1);
+                    osc.stop(now + idx * 0.1 + 0.2);
+                });
+            }
+        }
+
+        /* ============================================================
+           1. QUESTION BANK - GENERATION (WITH REVERSE & SIMPLIFICATION)
+           =========================================================== */
+
+        const generate100Questions = () => {
+            const list = [];
+            let idCounter = 1;
+
+            const items = [
+                { a: "pulpen hitam", b: "pulpen biru" },
+                { a: "kue keju", b: "kue cokelat" },
+                { a: "kelereng merah", b: "kelereng hijau" },
+                { a: "pita merah", b: "pita kuning" },
+                { a: "buku tulis", b: "buku gambar" },
+                { a: "jus jeruk", b: "jus apel" },
+                { a: "kelereng biru", b: "kelereng kuning" },
+                { a: "buku cerita", b: "buku pelajaran" },
+                { a: "anak laki-laki", b: "anak perempuan" },
+                { a: "botol air", b: "kotak susu" },
+                { a: "mawar merah", b: "mawar putih" },
+                { a: "mobil merah", b: "mobil hitam" },
+                { a: "sepeda", b: "sepeda motor" },
+                { a: "apel", b: "jeruk" },
+                { a: "pisang", b: "mangga" },
+                { a: "piring", b: "gelas" },
+                { a: "pensil", b: "penghapus" },
+                { a: "sendok", b: "garpu" },
+                { a: "ayam", b: "bebek" },
+                { a: "donat", b: "roti" }
+            ];
+
+            const ratioPairs = [
+                [1, 2], [1, 3], [1, 4], [1, 5], [2, 3], [2, 5], [3, 4], [3, 5], 
+                [4, 5], [3, 7], [4, 7], [5, 6], [5, 7], [3, 8], [5, 8], [2, 9]
+            ];
+
+            // TIPE 1: STANDARD KONSEP RASIO A -> B (~60% Porsi Utama)
+            for (let i = 0; i < 30; i++) {
+                const pair = ratioPairs[i % ratioPairs.length];
+                const item = items[i % items.length];
+                const x = pair[0];
+                const y = pair[1];
+
+                list.push({
+                    id: idCounter++,
+                    cat: "Membandingkan Benda",
+                    q: `Di dalam wadah terdapat ${x} ${item.a} dan ${y} ${item.b}. Rasio yang tepat antara banyak ${item.a} terhadap ${item.b} adalah...`,
+                    options: [`${x} : ${y}`, `${y} : ${x}`, `${x} : ${x + y}`, `${y} : ${x + y}`],
+                    answer: 0
+                });
+            }
+
+            for (let i = 0; i < 30; i++) {
+                const pair = ratioPairs[(i + 3) % ratioPairs.length];
+                const item = items[(i + 5) % items.length];
+                const x = pair[0];
+                const y = pair[1];
+
+                list.push({
+                    id: idCounter++,
+                    cat: "Bahasa Rasio",
+                    q: `Banyak ${item.a} ada ${x} dan banyak ${item.b} ada ${y}. Pernyataan rasio ${item.a} terhadap ${item.b} yang TEPAT adalah...`,
+                    options: [
+                        `Untuk setiap ${x} ${item.a} terdapat ${y} ${item.b}.`,
+                        `Untuk setiap ${y} ${item.a} terdapat ${x} ${item.b}.`,
+                        `Untuk setiap ${x} ${item.a} terdapat ${x + y} ${item.b}.`,
+                        `Untuk setiap ${x + y} ${item.a} terdapat ${y} ${item.b}.`
+                    ],
+                    answer: 0
+                });
+            }
+
+            // TIPE 2: DIBALIK (B -> A) (~20% Peluang Lebih Sedikit)
+            for (let i = 0; i < 10; i++) {
+                const pair = ratioPairs[(i + 2) % ratioPairs.length];
+                const item = items[(i + 8) % items.length];
+                const x = pair[0];
+                const y = pair[1];
+
+                list.push({
+                    id: idCounter++,
+                    cat: "Membandingkan Benda",
+                    q: `Di dalam wadah terdapat ${x} ${item.a} dan ${y} ${item.b}. Rasio banyak ${item.b} terhadap ${item.a} adalah...`,
+                    options: [`${y} : ${x}`, `${x} : ${y}`, `${y} : ${x + y}`, `${x} : ${x + y}`],
+                    answer: 0
+                });
+            }
+
+            for (let i = 0; i < 10; i++) {
+                const pair = ratioPairs[(i + 4) % ratioPairs.length];
+                const item = items[(i + 12) % items.length];
+                const x = pair[0];
+                const y = pair[1];
+
+                list.push({
+                    id: idCounter++,
+                    cat: "Bahasa Rasio",
+                    q: `Di ruang kelas terdapat ${x} ${item.a} dan ${y} ${item.b}. Pernyataan bahasa rasio untuk banyak ${item.b} terhadap ${item.a} yang TEPAT adalah...`,
+                    options: [
+                        `Untuk setiap ${y} ${item.b} terdapat ${x} ${item.a}.`,
+                        `Untuk setiap ${x} ${item.b} terdapat ${y} ${item.a}.`,
+                        `Untuk setiap ${y} ${item.b} terdapat ${x + y} ${item.a}.`,
+                        `Rasio ${item.b} terhadap ${item.a} adalah ${x} berbanding ${y}.`
+                    ],
+                    answer: 0
+                });
+            }
+
+            // TIPE 3: MENYEDERHANAKAN RASIO (~20% Peluang Lebih Sedikit)
+            const simplifyPairs = [
+                { rawA: 10, rawB: 20, simpA: 1, simpB: 2 },
+                { rawA: 20, rawB: 30, simpA: 2, simpB: 3 },
+                { rawA: 15, rawB: 25, simpA: 3, simpB: 5 },
+                { rawA: 12, rawB: 16, simpA: 3, simpB: 4 },
+                { rawA: 14, rawB: 21, simpA: 2, simpB: 3 },
+                { rawA: 18, rawB: 24, simpA: 3, simpB: 4 },
+                { rawA: 25, rawB: 35, simpA: 5, simpB: 7 },
+                { rawA: 30, rawB: 40, simpA: 3, simpB: 4 },
+                { rawA: 16, rawB: 24, simpA: 2, simpB: 3 },
+                { rawA: 40, rawB: 50, simpA: 4, simpB: 5 }
+            ];
+
+            for (let i = 0; i < 20; i++) {
+                const sp = simplifyPairs[i % simplifyPairs.length];
+                const item = items[(i + 7) % items.length];
+
+                list.push({
+                    id: idCounter++,
+                    cat: "Menyederhanakan Rasio",
+                    q: `Terdapat ${sp.rawA} ${item.a} dan ${sp.rawB} ${item.b}. Bentuk rasio paling sederhana antara ${item.a} terhadap ${item.b} adalah...`,
+                    options: [
+                        `${sp.simpA} : ${sp.simpB}`,
+                        `${sp.simpB} : ${sp.simpA}`,
+                        `${sp.rawA} : ${sp.rawB}`,
+                        `${sp.simpA + 1} : ${sp.simpB + 1}`
+                    ],
+                    answer: 0
+                });
+            }
+
+            return list;
+        };
+
+        const allQuestionsBank = generate100Questions();
+        let usedQuestionIds = new Set();
+
+        /* ============================================================
+           2. BOARD GEOMETRY & SNAKES / LADDERS CONFIGURATION
+           =========================================================== */
+
+        const ladders = { 4: 14, 9: 31, 20: 38, 28: 84, 40: 59, 51: 67, 63: 81, 71: 91 };
+        const snakes = { 17: 7, 34: 12, 54: 36, 62: 19, 64: 42, 87: 57, 93: 73, 98: 79 };
+
+        const defaultTeamConfigs = [
+            { id: 1, name: "Kelompok Singa", color: "#f97316", emoji: "🦁" },
+            { id: 2, name: "Kelompok Kelinci", color: "#3b82f6", emoji: "🐰" },
+            { id: 3, name: "Kelompok Panda", color: "#22c55e", emoji: "🐼" },
+            { id: 4, name: "Kelompok Rubah", color: "#eab308", emoji: "🦊" },
+            { id: 5, name: "Kelompok Koala", color: "#a855f7", emoji: "🐨" }
+        ];
+
+        let activeGroupCount = 4;
+        let teams = [];
+        let currentTurnIndex = 0;
+        let isQuestionRevealed = false;
+        let isAnswered = false;
+        let isAnswerCorrect = false;
+        let currentQuestionObj = null;
+        let lastRollValue = 0;
+
+        // TIMER STATE
+        let timerInterval = null;
+        let timeLeft = 20;
+
+        /* ============================================================
+           3. BOARD BUILDER & RENDER LOGIC
+           =========================================================== */
+
+        function getCellCoordinates(cellNum) {
+            const index = cellNum - 1;
+            const rowFromBottom = Math.floor(index / 10);
+            const col = (rowFromBottom % 2 === 0) ? (index % 10) : (9 - (index % 10));
+            return { x: col * 100 + 50, y: (9 - rowFromBottom) * 100 + 50 };
+        }
+
+        function buildBoard() {
+            const gridContainer = document.getElementById('boardGrid');
+            gridContainer.innerHTML = '';
+
+            for (let row = 9; row >= 0; row--) {
+                const isEvenRow = (row % 2 === 0);
+                for (let col = 0; col < 10; col++) {
+                    const actualCol = isEvenRow ? col : (9 - col);
+                    const cellNum = row * 10 + actualCol + 1;
+
+                    const cellDiv = document.createElement('div');
+                    cellDiv.id = `cell-${cellNum}`;
+
+                    let diffClass = 'cell-easy';
+                    if (cellNum === 1) diffClass = 'cell-start';
+                    else if (cellNum === 100) diffClass = 'cell-finish';
+                    else if (cellNum % 3 === 0) diffClass = 'cell-hard';
+                    else if (cellNum % 2 === 0) diffClass = 'cell-medium';
+
+                    cellDiv.className = `cell ${diffClass}`;
+
+                    let specialIcon = '';
+                    if (ladders[cellNum]) specialIcon = '🪜';
+                    if (snakes[cellNum]) specialIcon = '🐍';
+
+                    cellDiv.innerHTML = `
+                        <div class="flex justify-between items-center w-full leading-none">
+                            <span>${cellNum}</span>
+                            <span class="text-[8px] opacity-80">${specialIcon}</span>
+                        </div>
+                        <div class="pawn-container" id="pawnZone-${cellNum}"></div>
+                    `;
+                    gridContainer.appendChild(cellDiv);
+                }
+            }
+
+            drawSnakesAndLaddersSvg();
+            renderPawns();
+        }
+
+        function drawSnakesAndLaddersSvg() {
+            const svg = document.getElementById('boardSvg');
+            svg.innerHTML = '';
+
+            // Draw Ladders
+            for (const [start, end] of Object.entries(ladders)) {
+                const p1 = getCellCoordinates(parseInt(start));
+                const p2 = getCellCoordinates(parseInt(end));
+
+                const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute("x1", p1.x); line.setAttribute("y1", p1.y);
+                line.setAttribute("x2", p2.x); line.setAttribute("y2", p2.y);
+                line.setAttribute("stroke", "#d97706");
+                line.setAttribute("stroke-width", "16");
+                line.setAttribute("stroke-linecap", "round");
+                line.setAttribute("opacity", "0.85");
+
+                const inner = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                inner.setAttribute("x1", p1.x); inner.setAttribute("y1", p1.y);
+                inner.setAttribute("x2", p2.x); inner.setAttribute("y2", p2.y);
+                inner.setAttribute("stroke", "#fef3c7");
+                inner.setAttribute("stroke-width", "8");
+                inner.setAttribute("stroke-dasharray", "10, 10");
+
+                g.appendChild(line);
+                g.appendChild(inner);
+                svg.appendChild(g);
+            }
+
+            // Draw Snakes
+            for (const [start, end] of Object.entries(snakes)) {
+                const p1 = getCellCoordinates(parseInt(start));
+                const p2 = getCellCoordinates(parseInt(end));
+
+                const midX = (p1.x + p2.x) / 2 + (p1.x > p2.x ? 70 : -70);
+                const midY = (p1.y + p2.y) / 2;
+
+                const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                const d = `M ${p1.x} ${p1.y} Q ${midX} ${midY} ${p2.x} ${p2.y}`;
+                path.setAttribute("d", d);
+                path.setAttribute("fill", "none");
+                path.setAttribute("stroke", "#dc2626");
+                path.setAttribute("stroke-width", "12");
+                path.setAttribute("stroke-linecap", "round");
+                path.setAttribute("opacity", "0.85");
+
+                const pattern = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                pattern.setAttribute("d", d);
+                pattern.setAttribute("fill", "none");
+                pattern.setAttribute("stroke", "#fef08a");
+                pattern.setAttribute("stroke-width", "4");
+                pattern.setAttribute("stroke-dasharray", "6, 10");
+
+                svg.appendChild(path);
+                svg.appendChild(pattern);
+            }
+        }
+
+        function renderPawns() {
+            for (let i = 1; i <= 100; i++) {
+                const zone = document.getElementById(`pawnZone-${i}`);
+                if (zone) zone.innerHTML = '';
+            }
+
+            teams.forEach((team, index) => {
+                const zone = document.getElementById(`pawnZone-${team.position}`);
+                if (zone) {
+                    const pawn = document.createElement('div');
+                    pawn.className = `pawn ${index === currentTurnIndex ? 'pawn-active' : ''}`;
+                    pawn.style.backgroundColor = team.color;
+                    pawn.textContent = team.emoji;
+                    pawn.title = `${team.name} (${team.emoji}) (Petak ${team.position})`;
+                    zone.appendChild(pawn);
+                }
+            });
+
+            updateLeaderboard();
+        }
+
+        /* ============================================================
+           4. TIMER LOGIC (20 SECONDS COUNTDOWN)
+           =========================================================== */
+
+        function startQuestionTimer() {
+            stopQuestionTimer();
+            timeLeft = 20;
+
+            const timerContainer = document.getElementById('timerContainer');
+            const timerText = document.getElementById('timerText');
+            if (timerContainer) timerContainer.classList.remove('hidden');
+
+            if (timerText) {
+                timerText.textContent = `${timeLeft}s`;
+                timerText.className = "text-amber-800 font-bold";
+            }
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                if (timerText) {
+                    timerText.textContent = `${timeLeft}s`;
+                    if (timeLeft <= 5) {
+                        timerText.className = "text-rose-600 font-extrabold animate-pulse";
+                    }
+                }
+
+                if (timeLeft <= 0) {
+                    stopQuestionTimer();
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function stopQuestionTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function handleTimeOut() {
+            if (isAnswered) return;
+            isAnswered = true;
+            isAnswerCorrect = false;
+
+            playSound('wrong');
+
+            const feedbackBanner = document.getElementById('answerFeedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const btnRoll = document.getElementById('btnRollDice');
+            const btnRollText = document.getElementById('btnRollText');
+
+            // Nonaktifkan semua opsi jawaban
+            const optionBtns = document.getElementById('answersGrid').children;
+            for (let btn of optionBtns) {
+                btn.disabled = true;
+                btn.classList.add('opacity-60', 'cursor-not-allowed');
+                btn.classList.remove('cursor-pointer');
+            }
+
+            feedbackBanner.className = "p-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 bg-rose-100 text-rose-950 border border-rose-300";
+            feedbackIcon.setAttribute('data-lucide', 'clock-10');
+            feedbackText.innerHTML = "Waktu Habis! ⏱️ <strong>20 Detik Berlalu.</strong> Kelompok penalti mundur!";
+
+            btnRoll.disabled = false;
+            btnRoll.className = "w-full py-2 px-3 bg-rose-600 hover:bg-rose-700 text-white font-black font-display text-xs rounded-xl transition shadow-md flex items-center justify-center gap-1.5 cursor-pointer";
+            btnRollText.textContent = "Kocok Dadu Penalti (Mundur) ⚠️";
+
+            feedbackBanner.classList.remove('hidden');
+            document.getElementById('turnStatusText').innerHTML = "Waktu Habis! Klik <strong>Kocok Dadu Penalti</strong>!";
+            lucide.createIcons();
+        }
+
+        /* ============================================================
+           5. GAME LOGIC & QUESTION MANAGEMENT
+           =========================================================== */
+
+        function initGame() {
+            teams = [];
+            for (let i = 0; i < activeGroupCount; i++) {
+                teams.push({
+                    id: i + 1,
+                    name: defaultTeamConfigs[i].name,
+                    color: defaultTeamConfigs[i].color,
+                    emoji: defaultTeamConfigs[i].emoji,
+                    position: 1
+                });
+            }
+            currentTurnIndex = 0;
+            usedQuestionIds.clear();
+            resetTurnState();
+            buildBoard();
+            updateTurnCardUI();
+        }
+
+        function resetTurnState() {
+            stopQuestionTimer();
+            isQuestionRevealed = false;
+            isAnswered = false;
+            isAnswerCorrect = false;
+            currentQuestionObj = null;
+
+            const timerContainer = document.getElementById('timerContainer');
+            if (timerContainer) timerContainer.classList.add('hidden');
+
+            document.getElementById('revealQuestionBox').classList.remove('hidden');
+            document.getElementById('questionArea').classList.add('hidden');
+            document.getElementById('questionArea').classList.remove('flex');
+            document.getElementById('answerFeedback').classList.add('hidden');
+
+            const btnRoll = document.getElementById('btnRollDice');
+            btnRoll.disabled = true;
+            btnRoll.className = "w-full py-2 px-3 bg-slate-300 text-slate-500 font-black font-display text-xs rounded-xl transition shadow-xs flex items-center justify-center gap-1.5 cursor-not-allowed";
+            document.getElementById('btnRollText').textContent = "Kocok Dadu";
+
+            document.getElementById('turnStatusText').innerHTML = "Klik <strong>TAMPILKAN SOAL KUIS</strong> di bawah!";
+        }
+
+        function updateTurnCardUI() {
+            const currentTeam = teams[currentTurnIndex];
+            document.getElementById('activeTeamName').innerHTML = `
+                <span class="text-base">${currentTeam.emoji}</span>
+                ${currentTeam.name}
+            `;
+            document.getElementById('activeTeamCell').textContent = currentTeam.position;
+
+            let diffBadgeText = "Level: Mudah";
+            let diffBadgeClass = "bg-emerald-100 text-emerald-800 border-emerald-300";
+
+            if (currentTeam.position % 3 === 0) {
+                diffBadgeText = "Level: Sukar";
+                diffBadgeClass = "bg-rose-100 text-rose-800 border-rose-300";
+            } else if (currentTeam.position % 2 === 0) {
+                diffBadgeText = "Level: Sedang";
+                diffBadgeClass = "bg-amber-100 text-amber-800 border-amber-300";
+            }
+
+            const badge = document.getElementById('difficultyBadge');
+            badge.textContent = diffBadgeText;
+            badge.className = `px-2 py-0.5 rounded-full text-[10px] font-bold border ${diffBadgeClass}`;
+
+            renderPawns();
+        }
+
+        function getNextUnusedQuestion() {
+            let available = allQuestionsBank.filter(q => !usedQuestionIds.has(q.id));
+            if (available.length === 0) {
+                usedQuestionIds.clear();
+                available = allQuestionsBank;
+            }
+            const selected = available[Math.floor(Math.random() * available.length)];
+            usedQuestionIds.add(selected.id);
+            return selected;
+        }
+
+        function revealQuestion() {
+            if (isQuestionRevealed) return;
+            isQuestionRevealed = true;
+
+            document.getElementById('revealQuestionBox').classList.add('hidden');
+            const qArea = document.getElementById('questionArea');
+            qArea.classList.remove('hidden');
+            qArea.classList.add('flex');
+
+            currentQuestionObj = getNextUnusedQuestion();
+
+            document.getElementById('questionCategory').textContent = `Kategori: ${currentQuestionObj.cat}`;
+            document.getElementById('questionText').textContent = currentQuestionObj.q;
+
+            const answersGrid = document.getElementById('answersGrid');
+            answersGrid.innerHTML = '';
+
+            const choices = currentQuestionObj.options.map((opt, idx) => ({ text: opt, isCorrect: idx === currentQuestionObj.answer }));
+            choices.sort(() => Math.random() - 0.5);
+
+            choices.forEach((choice, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "p-2 bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-400 text-slate-800 text-xs font-bold rounded-xl text-left transition flex items-center gap-2 shadow-2xs cursor-pointer";
+                btn.innerHTML = `
+                    <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-600 font-black font-display text-[10px] flex items-center justify-center flex-shrink-0">
+                        ${String.fromCharCode(65 + idx)}
+                    </span>
+                    <span class="leading-tight text-[11px]">${choice.text}</span>
+                `;
+                btn.onclick = () => submitAnswer(choice.isCorrect, btn);
+                answersGrid.appendChild(btn);
+            });
+
+            // Mulai Timer 20 Detik saat soal ditampilkan
+            startQuestionTimer();
+        }
+
+        function submitAnswer(isCorrect, clickedBtn) {
+            if (isAnswered) return;
+            stopQuestionTimer(); // Hentikan timer begitu jawaban dipilih
+            isAnswered = true;
+
+            const feedbackBanner = document.getElementById('answerFeedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const btnRoll = document.getElementById('btnRollDice');
+            const btnRollText = document.getElementById('btnRollText');
+
+            const optionBtns = document.getElementById('answersGrid').children;
+            for (let btn of optionBtns) {
+                btn.disabled = true;
+                btn.classList.add('opacity-60', 'cursor-not-allowed');
+                btn.classList.remove('cursor-pointer');
+            }
+
+            if (isCorrect) {
+                isAnswerCorrect = true;
+                playSound('correct');
+                clickedBtn.classList.remove('opacity-60');
+                clickedBtn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+
+                feedbackBanner.className = "p-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 bg-emerald-100 text-emerald-950 border border-emerald-300";
+                feedbackIcon.setAttribute('data-lucide', 'check-circle-2');
+                feedbackText.innerHTML = "Jawaban <strong>BENAR! 🎉</strong> Silakan kocok dadu!";
+                
+                btnRoll.disabled = false;
+                btnRoll.className = "w-full py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black font-display text-xs rounded-xl transition shadow-md flex items-center justify-center gap-1.5 cursor-pointer";
+                btnRollText.textContent = "Kocok Dadu Maju 🚀";
+
+                document.getElementById('turnStatusText').innerHTML = "Jawaban Tepat! Klik <strong>Kocok Dadu Maju</strong>!";
+            } else {
+                isAnswerCorrect = false;
+                playSound('wrong');
+                clickedBtn.classList.remove('opacity-60');
+                clickedBtn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+
+                feedbackBanner.className = "p-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 bg-rose-100 text-rose-950 border border-rose-300";
+                feedbackIcon.setAttribute('data-lucide', 'alert-triangle');
+                feedbackText.innerHTML = "Jawaban <strong>KURANG TEPAT! ❌</strong> Kelompok mundur.";
+
+                btnRoll.disabled = false;
+                btnRoll.className = "w-full py-2 px-3 bg-rose-600 hover:bg-rose-700 text-white font-black font-display text-xs rounded-xl transition shadow-md flex items-center justify-center gap-1.5 cursor-pointer";
+                btnRollText.textContent = "Kocok Dadu Penalti (Mundur) ⚠️";
+
+                document.getElementById('turnStatusText').innerHTML = "Kurang Tepat! Klik <strong>Kocok Dadu Penalti</strong>.";
+            }
+
+            feedbackBanner.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        /* ============================================================
+           6. DICE, MOVEMENT & BUMP RULES
+           =========================================================== */
+
+        function renderDiceDots(value) {
+            const diceBox = document.getElementById('diceBox');
+            const dots = diceBox.children;
+            for (let dot of dots) dot.style.visibility = 'hidden';
+
+            const patterns = {
+                1: [4],
+                2: [0, 8],
+                3: [0, 4, 8],
+                4: [0, 2, 6, 8],
+                5: [0, 2, 4, 6, 8],
+                6: [0, 2, 3, 5, 6, 8]
+            };
+
+            if (patterns[value]) {
+                patterns[value].forEach(idx => dots[idx].style.visibility = 'visible');
+            }
+        }
+
+        function rollDiceAction() {
+            const btnRoll = document.getElementById('btnRollDice');
+            btnRoll.disabled = true;
+
+            playSound('dice');
+
+            const diceBox = document.getElementById('diceBox');
+            diceBox.classList.add('dice-rolling');
+
+            let rollValue = 1;
+            let counter = 0;
+
+            const interval = setInterval(() => {
+                rollValue = Math.floor(Math.random() * 6) + 1;
+                renderDiceDots(rollValue);
+                counter++;
+
+                if (counter > 10) {
+                    clearInterval(interval);
+                    diceBox.classList.remove('dice-rolling');
+                    lastRollValue = rollValue;
+                    executePlayerMove(rollValue);
+                }
+            }, 50);
+        }
+
+        function executePlayerMove(diceValue) {
+            const currentTeam = teams[currentTurnIndex];
+            let startPos = currentTeam.position;
+            let targetPos = isAnswerCorrect ? Math.min(100, startPos + diceValue) : Math.max(1, startPos - diceValue);
+
+            let stepPos = startPos;
+            const moveInterval = setInterval(() => {
+                if (stepPos === targetPos) {
+                    clearInterval(moveInterval);
+                    checkSnakesAndLadders(targetPos);
+                } else {
+                    if (isAnswerCorrect) stepPos++;
+                    else stepPos--;
+                    currentTeam.position = stepPos;
+                    renderPawns();
+                }
+            }, 180);
+        }
+
+        function checkSnakesAndLadders(cellPos) {
+            const currentTeam = teams[currentTurnIndex];
+
+            if (ladders[cellPos]) {
+                setTimeout(() => {
+                    playSound('ladder');
+                    const finalCell = ladders[cellPos];
+                    currentTeam.position = finalCell;
+                    renderPawns();
+                    alertMessage(`🪜 NAIK TANGGA! ${currentTeam.name} ke petak ${finalCell}!`);
+                    checkLandingRules(finalCell);
+                }, 250);
+            } else if (snakes[cellPos]) {
+                setTimeout(() => {
+                    playSound('snake');
+                    const finalCell = snakes[cellPos];
+                    currentTeam.position = finalCell;
+                    renderPawns();
+                    alertMessage(`🐍 TURUN ULAR! ${currentTeam.name} ke petak ${finalCell}!`);
+                    checkLandingRules(finalCell);
+                }, 250);
+            } else {
+                checkLandingRules(cellPos);
+            }
+        }
+
+        function checkLandingRules(finalCell) {
+            const currentTeam = teams[currentTurnIndex];
+
+            if (finalCell > 1) {
+                teams.forEach((t) => {
+                    if (t.id !== currentTeam.id && t.position === finalCell) {
+                        t.position = Math.max(1, t.position - 3);
+                        alertMessage(`💥 OOPS! ${currentTeam.name} mendarat di petak ${finalCell}. ${t.name} terdorong mundur 3 petak!`);
+                    }
+                });
+            }
+
+            renderPawns();
+            checkVictory();
+        }
+
+        function checkVictory() {
+            const currentTeam = teams[currentTurnIndex];
+
+            if (currentTeam.position >= 100) {
+                playSound('victory');
+                document.getElementById('winnerTitle').textContent = `${currentTeam.name} MENANG! 🎉`;
+                toggleVictoryModal(true);
+                if (typeof confetti === 'function') confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+            } else {
+                if (lastRollValue === 6 && isAnswerCorrect) {
+                    setTimeout(() => {
+                        alertMessage(`🎲 ANGKA 6! ${currentTeam.name} berhak main 1 KALI LAGI!`);
+                        resetTurnState();
+                        updateTurnCardUI();
+                    }, 800);
+                } else {
+                    setTimeout(() => {
+                        nextTurn();
+                    }, 800);
+                }
+            }
+        }
+
+        function nextTurn() {
+            currentTurnIndex = (currentTurnIndex + 1) % teams.length;
+            resetTurnState();
+            updateTurnCardUI();
+        }
+
+        function alertMessage(msg) {
+            document.getElementById('turnStatusText').innerHTML = msg;
+        }
+
+        function updateLeaderboard() {
+            const container = document.getElementById('headerLeaderboard');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const sortedTeams = [...teams].sort((a, b) => b.position - a.position);
+
+            sortedTeams.forEach((team) => {
+                const isCurrentTurn = (team.id === teams[currentTurnIndex].id);
+                const badge = document.createElement('div');
+                badge.className = `flex items-center gap-1.5 px-2 py-0.5 rounded-lg border text-[11px] font-bold transition-all flex-shrink-0 ${
+                    isCurrentTurn 
+                        ? 'bg-indigo-100 border-indigo-400 text-indigo-950 shadow-xs ring-1 ring-indigo-300' 
+                        : 'bg-white border-slate-200 text-slate-700'
+                }`;
+                
+                badge.innerHTML = `
+                    <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] flex-shrink-0" style="background-color: ${team.color}">
+                        ${team.emoji}
+                    </span>
+                    <span class="truncate max-w-[90px]">${team.name}</span>
+                    <span class="px-1.5 py-0.2 bg-slate-100 rounded text-indigo-700 font-black text-[10px]">${team.position}</span>
+                `;
+                container.appendChild(badge);
+            });
+        }
+
+        /* ============================================================
+           7. SETUP MODALS INTERACTORS
+           =========================================================== */
+
+        function toggleSetupModal() {
+            const modal = document.getElementById('setupModal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) renderGroupInputs();
+        }
+
+        function toggleVictoryModal(show) {
+            const modal = document.getElementById('victoryModal');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        }
+
+        function selectGroupCount(count) {
+            activeGroupCount = count;
+            for (let i = 2; i <= 5; i++) {
+                const btn = document.getElementById(`btnGroup${i}`);
+                if (i === count) {
+                    btn.className = "group-btn p-2 border-2 border-indigo-600 bg-indigo-50 text-indigo-700 rounded-xl font-black font-display text-center transition text-xs";
+                } else {
+                    btn.className = "group-btn p-2 border-2 border-slate-200 text-slate-600 rounded-xl font-black font-display text-center transition text-xs";
+                }
+            }
+            renderGroupInputs();
+        }
+
+        function renderGroupInputs() {
+            const container = document.getElementById('groupInputsContainer');
+            container.innerHTML = '';
+
+            for (let i = 0; i < activeGroupCount; i++) {
+                const team = defaultTeamConfigs[i];
+                const div = document.createElement('div');
+                div.className = "flex items-center gap-2";
+                div.innerHTML = `
+                    <span class="text-base flex-shrink-0">${team.emoji}</span>
+                    <input type="text" id="inputTeamName_${i}" value="${team.name}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                `;
+                container.appendChild(div);
+            }
+        }
+
+        function applyGroupSetup() {
+            for (let i = 0; i < activeGroupCount; i++) {
+                const input = document.getElementById(`inputTeamName_${i}`);
+                if (input && input.value.trim() !== '') {
+                    defaultTeamConfigs[i].name = input.value.trim();
+                }
+            }
+            toggleSetupModal();
+            resetGame();
+        }
+
+        function resetGame() {
+            initGame();
+        }
+
+        // Initialize Window
+        window.onload = function() {
+            lucide.createIcons();
+            selectGroupCount(4);
+            initGame();
+            renderDiceDots(1);
+        };
+    </script>
+</body>
+</html>
