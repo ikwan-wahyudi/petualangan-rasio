@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penerapan Rasio dalam Kehidupan Sehari-hari - Matematika Kelas VI SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka untuk Judul ramah anak & Nunito untuk keterbacaan tinggi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            orange: '#FF7A00',
+                            amber: '#FFB800',
+                            blue: '#0284C7',
+                            sky: '#E0F2FE',
+                            emerald: '#059669',
+                            mint: '#D1FAE5',
+                            purple: '#7C3AED',
+                            cream: '#FFFDF7',
+                            ink: '#1E293B'
+                        }
+                    },
+                    boxShadow: {
+                        'kid': '0 6px 0px rgba(30, 41, 59, 0.15)',
+                        'kid-lg': '0 10px 0px rgba(30, 41, 59, 0.15)',
+                        'btn-orange': '0 5px 0px #C2410C',
+                        'btn-blue': '0 5px 0px #0369A1',
+                        'btn-emerald': '0 5px 0px #047857',
+                        'btn-slate': '0 4px 0px #475569',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #F0F9FF;
+            background-image: radial-gradient(#BAE6FD 2px, transparent 2px);
+            background-size: 28px 28px;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Efek tombol taktil ramah sentuh (PID / Tablet / HP) */
+        .btn-tactile {
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+        }
+        .btn-tactile:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2) !important;
+        }
+
+        /* Animasi transisi halaman halus */
+        .page-fade-in {
+            animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Input angka tanpa panah bawaan browser agar rapi */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        /* Kustomisasi scrollbar halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E0F2FE;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7DD3FC;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38BDF8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- Definisi Pola SVG Global untuk Aksesibilitas Visual (Tanpa display:none agar dirender di semua browser) -->
+    <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
+        <defs>
+            <!-- Pola Gelombang Biru Cerah untuk Air Putih -->
+            <pattern id="pat-wave" width="16" height="12" patternUnits="userSpaceOnUse">
+                <rect width="16" height="12" fill="#7DD3FC"/>
+                <path d="M 0 6 Q 4 2, 8 6 T 16 6" fill="none" stroke="#0369A1" stroke-width="2.4"/>
+            </pattern>
+            <!-- Pola Garis Miring Oranye Cerah untuk Sirup Jeruk -->
+            <pattern id="pat-diagonal" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="10" height="10" fill="#FB923C"/>
+                <line x1="0" y1="0" x2="0" y2="10" stroke="#9A3412" stroke-width="3.5"/>
+            </pattern>
+            <!-- Pola Merah Apel Berarsir Garis Miring untuk Buah Apel -->
+            <pattern id="pat-apple" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="10" height="10" fill="#EF4444"/>
+                <line x1="0" y1="0" x2="0" y2="10" stroke="#7F1D1D" stroke-width="3.2"/>
+            </pattern>
+            <!-- Pola Oranye Jeruk Berbintik untuk Buah Jeruk -->
+            <pattern id="pat-orange-fruit" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="#F97316"/>
+                <circle cx="4" cy="4" r="2.2" fill="#7C2D12"/>
+                <circle cx="10" cy="10" r="2.2" fill="#7C2D12"/>
+            </pattern>
+            <!-- Pola Titik-titik Kuning Keemasan untuk Gula / Mentega -->
+            <pattern id="pat-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="#FACC15"/>
+                <circle cx="4" cy="4" r="2.4" fill="#854D0E"/>
+                <circle cx="10" cy="10" r="2.4" fill="#854D0E"/>
+            </pattern>
+            <!-- Pola Cokelat Pekat Berarsir untuk Bubuk Cokelat -->
+            <pattern id="pat-choco" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="#78350F"/>
+                <path d="M 0 12 L 12 0 M -3 3 L 3 -3 M 9 15 L 15 9" stroke="#FBBF24" stroke-width="2.4"/>
+            </pattern>
+            <!-- Pola Garis Vertikal Biru untuk Murid Laki-laki -->
+            <pattern id="pat-vert" width="10" height="10" patternUnits="userSpaceOnUse">
+                <rect width="10" height="10" fill="#60A5FA"/>
+                <line x1="5" y1="0" x2="5" y2="10" stroke="#1E3A8A" stroke-width="2.6"/>
+            </pattern>
+            <!-- Pola Silang/Plus Merah Muda untuk Murid Perempuan -->
+            <pattern id="pat-cross" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="#F472B6"/>
+                <path d="M 6 3 L 6 9 M 3 6 L 9 6" stroke="#831843" stroke-width="2.2" stroke-linecap="round"/>
+            </pattern>
+            <!-- Pola Kelereng Andi (Hijau Zamrud Berarsir) -->
+            <pattern id="pat-andi" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="10" height="10" fill="#34D399"/>
+                <line x1="0" y1="0" x2="0" y2="10" stroke="#065F46" stroke-width="3.2"/>
+            </pattern>
+            <!-- Pola Kelereng Budi (Ungu Cerah Berbintik) -->
+            <pattern id="pat-budi" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="#A78BFA"/>
+                <circle cx="4" cy="4" r="2.4" fill="#4C1D95"/>
+                <circle cx="10" cy="10" r="2.4" fill="#4C1D95"/>
+            </pattern>
+            <!-- Pola Minyak Mentah Teksas Wonocolo (Cokelat Gelap/Hitam Keemasan) -->
+            <pattern id="pat-oil" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="10" height="10" fill="#292524"/>
+                <line x1="0" y1="0" x2="0" y2="10" stroke="#F59E0B" stroke-width="3"/>
+            </pattern>
+            <!-- Pola Air Asin / Brine (Biru Kehijauan Bergelombang) -->
+            <pattern id="pat-brine" width="16" height="12" patternUnits="userSpaceOnUse">
+                <rect width="16" height="12" fill="#38BDF8"/>
+                <path d="M 0 6 Q 4 2, 8 6 T 16 6" fill="none" stroke="#0C4A6E" stroke-width="2.4"/>
+            </pattern>
+        </defs>
+    </svg>
+
+    <!-- HEADER APLIKASI (Tampil pada H02 - H17) -->
+    <header id="app-header" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-sky-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+            <!-- Identitas Halaman & Sekolah -->
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <span id="header-badge" class="shrink-0 bg-brand-blue text-white font-display font-bold text-sm sm:text-base px-3 py-1 rounded-xl border-2 border-slate-800 shadow-sm">
+                    H02
+                </span>
+                <div class="min-w-0">
+                    <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-sky-700 truncate">
+                        Matematika Kelas VI SD • SD Negeri Bubulan II
+                    </p>
+                    <h1 id="header-title" class="font-display font-bold text-base sm:text-xl text-slate-800 truncate">
+                        Menu Utama Pembelajaran
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Kontrol Proyeksi Kelas (Ukuran Teks) & Indikator Progres -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="toggleFontScale()" title="Perbesar / Normal Teks (Mode Layar Kelas)" class="btn-tactile bg-amber-100 hover:bg-amber-200 text-slate-800 font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-slate-800 flex items-center gap-1">
+                    <span class="text-base">🔍</span>
+                    <span id="font-scale-label" class="hidden md:inline">Teks Normal</span>
+                </button>
+                <div class="hidden sm:flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border-2 border-slate-300">
+                    <span class="text-xs font-bold text-slate-600">Halaman:</span>
+                    <span id="header-progress" class="font-display font-bold text-sm text-brand-blue">2 / 17</span>
+                </div>
+            </div>
+        </div>
+        <!-- Bar Progres Tipis -->
+        <div class="w-full h-1.5 bg-sky-100">
+            <div id="progress-bar" class="h-full bg-brand-orange transition-all duration-300" style="width: 11.7%"></div>
+        </div>
+    </header>
+
+    <!-- AREA KONTEN UTAMA (DINAMIS 17 HALAMAN) -->
+    <main id="app-container" class="flex-grow w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col justify-center">
+        <!-- Konten dirender oleh JavaScript -->
+    </main>
+
+    <!-- FOOTER NAVIGASI KONSISTEN (Tampil pada H03 - H16) -->
+    <footer id="app-footer" class="hidden sticky bottom-0 z-40 bg-white/95 backdrop-blur-md border-t-4 border-sky-200 py-2.5 sm:py-3 px-3 sm:px-6 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+            <!-- Tombol Kembali ke Menu (H02) -->
+            <button onclick="goToPage(2)" class="btn-tactile bg-slate-100 hover:bg-slate-200 text-slate-800 font-display font-semibold text-sm sm:text-base px-3.5 sm:px-5 py-2.5 rounded-2xl border-2 border-slate-800 shadow-btn-slate flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                <span>Kembali ke Menu</span>
+            </button>
+
+            <!-- Navigasi Kanan: Selesai (H17) & Lanjut -->
+            <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+                <button onclick="goToPage(17)" class="btn-tactile bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-display font-semibold text-sm sm:text-base px-3.5 sm:px-5 py-2.5 rounded-2xl border-2 border-slate-800 shadow-btn-emerald flex items-center gap-1.5">
+                    <span>Selesai</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </button>
+
+                <button id="btn-next-page" onclick="nextPage()" class="btn-tactile bg-brand-orange hover:bg-orange-500 text-white font-display font-bold text-sm sm:text-base px-5 sm:px-7 py-2.5 rounded-2xl border-2 border-slate-800 shadow-btn-orange flex items-center gap-2">
+                    <span>Lanjut</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIKA APLIKASI & STATE INTERAKTIF -->
+    <script>
+        // State Aplikasi Lengkap
+        const state = {
+            currentPage: 1,
+            fontLarge: false,
+            // H05 Pemantik
+            h05Choice: null,
+            h05Reason: '',
+            h05Submitted: false,
+            // H06 Bagian vs Bagian
+            h06Inputs: ['', '', '', ''],
+            h06Status: null, // 'correct' | 'wrong'
+            // H07 Bagian vs Keseluruhan
+            h07Inputs: ['', ''],
+            h07Status: null, // 'correct' | 'wrong_part_part' | 'wrong'
+            // H08 Bukan Contoh
+            h08Choice: null,
+            h08Reason: '',
+            h08Status: null,
+            // H09 Penerapan
+            h09Inputs: ['', '', '', '', ''],
+            h09Status: null,
+            // H10 Konteks Lokal Teksas Wonocolo Bojonegoro
+            h10WonocoloInputs: ['', '', '', ''],
+            h10WonocoloStatus: null,
+            // Kuis H12 - H14
+            quiz: {
+                q1Choice: null,
+                q1Status: null, // 'correct' | 'wrong'
+                q2Choice: null,
+                q2Status: null, // 'correct' | 'wrong'
+                q3Input: '',
+                q3Status: null, // 'correct' | 'wrong_rina' | 'wrong'
+            },
+            // H15 Refleksi
+            reflection: {
+                q1: '',
+                q2: '',
+                saved: false
+            }
+        };
+
+        // Metadata 17 Halaman (Termasuk Sisipan Konteks Lokal Teksas Wonocolo Bojonegoro)
+        const pageMeta = {
+            1: { code: 'H01', title: 'Cover Pembelajaran' },
+            2: { code: 'H02', title: 'Menu Utama' },
+            3: { code: 'H03', title: 'Panduan Belajar & Navigasi' },
+            4: { code: 'H04', title: 'Tujuan Pembelajaran' },
+            5: { code: 'H05', title: 'Pemantik Masalah: Resep Es Cokelat' },
+            6: { code: 'H06', title: 'Materi 1: Rasio Bagian terhadap Bagian' },
+            7: { code: 'H07', title: 'Materi 2: Rasio Bagian terhadap Keseluruhan' },
+            8: { code: 'H08', title: 'Materi 3: Bukan Contoh (Penjumlahan vs Perkalian)' },
+            9: { code: 'H09', title: 'Materi 4: Penerapan Rasio Sehari-hari' },
+            10: { code: 'H10', title: 'Materi 5: Konteks Lokal Geopark Teksas Wonocolo' },
+            11: { code: 'H11', title: 'Rangkuman Konsep Rasio' },
+            12: { code: 'H12', title: 'Kuis Soal 1 dari 3 (Pilihan Tunggal)' },
+            13: { code: 'H13', title: 'Kuis Soal 2 dari 3 (Benar atau Salah)' },
+            14: { code: 'H14', title: 'Kuis Soal 3 dari 3 (Isian Singkat)' },
+            15: { code: 'H15', title: 'Refleksi Pemahaman Murid' },
+            16: { code: 'H16', title: 'Referensi & Informasi Produksi' },
+            17: { code: 'H17', title: 'Penutup & Rekap Belajar' }
+        };
+
+        // Navigasi Antar Halaman
+        function goToPage(pageNum) {
+            if (pageNum < 1) pageNum = 1;
+            if (pageNum > 17) pageNum = 17;
+            state.currentPage = pageNum;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderApp();
+        }
+
+        function nextPage() {
+            if (state.currentPage < 17) {
+                goToPage(state.currentPage + 1);
+            }
+        }
+
+        // Toggle Ukuran Teks untuk Layar Kelas (PID) vs HP
+        function toggleFontScale() {
+            state.fontLarge = !state.fontLarge;
+            const html = document.documentElement;
+            const label = document.getElementById('font-scale-label');
+            if (state.fontLarge) {
+                html.style.fontSize = '18.5px';
+                if (label) label.textContent = 'Teks Besar (PID)';
+            } else {
+                html.style.fontSize = '16px';
+                if (label) label.textContent = 'Teks Normal';
+            }
+        }
+
+        // Hitung Skor Kuis Otomatis
+        function getQuizScore() {
+            let correct = 0;
+            if (state.quiz.q1Status === 'correct') correct++;
+            if (state.quiz.q2Status === 'correct') correct++;
+            if (state.quiz.q3Status === 'correct') correct++;
+            return correct;
+        }
+
+        // Render Utama
+        function renderApp() {
+            const p = state.currentPage;
+            const header = document.getElementById('app-header');
+            const footer = document.getElementById('app-footer');
+            const container = document.getElementById('app-container');
+
+            // Atur visibilitas Header & Footer
+            if (p === 1) {
+                header.classList.add('hidden');
+                footer.classList.add('hidden');
+            } else if (p === 2 || p === 17) {
+                header.classList.remove('hidden');
+                footer.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+                footer.classList.remove('hidden');
+            }
+
+            // Update Header Info
+            if (p > 1) {
+                document.getElementById('header-badge').textContent = pageMeta[p].code;
+                document.getElementById('header-title').textContent = pageMeta[p].title;
+                document.getElementById('header-progress').textContent = `${p} / 17`;
+                document.getElementById('progress-bar').style.width = `${(p / 17) * 100}%`;
+            }
+
+            // Render konten halaman spesifik
+            let htmlContent = '';
+            switch (p) {
+                case 1: htmlContent = renderH01(); break;
+                case 2: htmlContent = renderH02(); break;
+                case 3: htmlContent = renderH03(); break;
+                case 4: htmlContent = renderH04(); break;
+                case 5: htmlContent = renderH05(); break;
+                case 6: htmlContent = renderH06(); break;
+                case 7: htmlContent = renderH07(); break;
+                case 8: htmlContent = renderH08(); break;
+                case 9: htmlContent = renderH09(); break;
+                case 10: htmlContent = renderH10Wonocolo(); break;
+                case 11: htmlContent = renderH10(); break;
+                case 12: htmlContent = renderH11(); break;
+                case 13: htmlContent = renderH12(); break;
+                case 14: htmlContent = renderH13(); break;
+                case 15: htmlContent = renderH14(); break;
+                case 16: htmlContent = renderH15(); break;
+                case 17: htmlContent = renderH16(); break;
+            }
+
+            container.innerHTML = `<div class="page-fade-in w-full">${htmlContent}</div>`;
+        }
+
+        // ==========================================
+        // H01 COVER
+        // ==========================================
+        function renderH01() {
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid-lg p-6 sm:p-10 text-center relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 bg-amber-100 border-2 border-slate-800 px-4 py-1.5 rounded-full mb-4">
+                    <span class="w-3 h-3 rounded-full bg-brand-orange"></span>
+                    <span class="font-bold text-xs sm:text-sm text-slate-800 tracking-wide">Matematika Kelas VI SD • Bab 2: Rasio • SD Negeri Bubulan II</span>
+                </div>
+
+                <h1 class="font-display font-bold text-3xl sm:text-5xl text-slate-900 leading-tight mb-3">
+                    Penerapan Rasio dalam <span class="text-brand-orange underline decoration-amber-400 decoration-4 underline-offset-4">Kehidupan Sehari-hari</span>
+                </h1>
+
+                <p class="text-base sm:text-xl font-bold text-slate-700 bg-sky-50 border-2 border-sky-300 rounded-2xl py-3 px-5 inline-block mb-6">
+                    “2 gelas sirup jeruk : 3 gelas air putih = 5 gelas minuman jeruk segar.”
+                </p>
+
+                <!-- Ilustrasi SVG: 2 Gelas Sirup Oranye + 3 Gelas Air Gelombang -> 1 Teko Campuran 5 Bagian -->
+                <div class="bg-brand-cream border-3 border-slate-800 rounded-3xl p-4 sm:p-6 mb-8 max-w-4xl mx-auto shadow-inner">
+                    <svg viewBox="0 0 760 230" class="w-full h-auto max-h-64 mx-auto" role="img" aria-label="Ilustrasi 2 gelas sirup jeruk dan 3 gelas air putih menjadi 1 teko campuran 5 bagian sama besar">
+                        <!-- Kelompok 1: 2 Gelas Sirup Jeruk (Pola Garis Miring + Oranye) -->
+                        <g transform="translate(25, 25)">
+                            <rect x="0" y="0" width="185" height="180" rx="20" fill="#FFF7ED" stroke="#1E293B" stroke-width="3"/>
+                            <!-- Gelas 1 -->
+                            <g transform="translate(22, 25)">
+                                <polygon points="8,10 62,10 56,105 14,105" fill="url(#pat-diagonal)" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                                <line x1="5" y1="10" x2="65" y2="10" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                                <text x="35" y="65" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="18" fill="#7C2D12">1</text>
+                            </g>
+                            <!-- Gelas 2 -->
+                            <g transform="translate(95, 25)">
+                                <polygon points="8,10 62,10 56,105 14,105" fill="url(#pat-diagonal)" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                                <line x1="5" y1="10" x2="65" y2="10" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                                <text x="35" y="65" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="18" fill="#7C2D12">2</text>
+                            </g>
+                            <text x="92" y="158" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#9A3412">2 Gelas Sirup Jeruk</text>
+                        </g>
+
+                        <!-- Tanda Titik Dua (:) -->
+                        <g transform="translate(228, 115)">
+                            <circle cx="0" cy="-14" r="6" fill="#1E293B"/>
+                            <circle cx="0" cy="14" r="6" fill="#1E293B"/>
+                        </g>
+
+                        <!-- Kelompok 2: 3 Gelas Air Putih (Pola Gelombang Biru) -->
+                        <g transform="translate(248, 25)">
+                            <rect x="0" y="0" width="245" height="180" rx="20" fill="#F0F9FF" stroke="#1E293B" stroke-width="3"/>
+                            ${[0, 1, 2].map(idx => `
+                                <g transform="translate(${18 + idx * 72}, 25)">
+                                    <polygon points="8,10 58,10 52,105 14,105" fill="url(#pat-wave)" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                                    <line x1="5" y1="10" x2="61" y2="10" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                                    <text x="33" y="65" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="18" fill="#0369A1">${idx + 1}</text>
+                                </g>
+                            `).join('')}
+                            <text x="122" y="158" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#0369A1">3 Gelas Air Putih</text>
+                        </g>
+
+                        <!-- Panah Menuju Teko Campuran -->
+                        <g transform="translate(505, 115)">
+                            <path d="M 0 -8 L 28 -8 L 28 -18 L 48 0 L 28 18 L 28 8 L 0 8 Z" fill="#FFB800" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+                        </g>
+
+                        <!-- Kelompok 3: 1 Teko Campuran 5 Bagian Sama Besar -->
+                        <g transform="translate(565, 18)">
+                            <rect x="0" y="0" width="175" height="194" rx="20" fill="#ECFDF5" stroke="#1E293B" stroke-width="3"/>
+                            <path d="M 125 45 C 155 45, 155 115, 125 115" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+                            <g transform="translate(38, 25)">
+                                <rect x="0" y="0" width="85" height="24" fill="url(#pat-wave)" stroke="#1E293B" stroke-width="2.5"/>
+                                <rect x="0" y="24" width="85" height="24" fill="url(#pat-wave)" stroke="#1E293B" stroke-width="2.5"/>
+                                <rect x="0" y="48" width="85" height="24" fill="url(#pat-wave)" stroke="#1E293B" stroke-width="2.5"/>
+                                <rect x="0" y="72" width="85" height="24" fill="url(#pat-diagonal)" stroke="#1E293B" stroke-width="2.5"/>
+                                <rect x="0" y="96" width="85" height="24" fill="url(#pat-diagonal)" stroke="#1E293B" stroke-width="2.5"/>
+                                <rect x="0" y="0" width="85" height="120" rx="6" fill="none" stroke="#1E293B" stroke-width="4"/>
+                                <text x="42" y="17" text-anchor="middle" font-size="12" font-weight="800" fill="#0369A1">Air (5)</text>
+                                <text x="42" y="41" text-anchor="middle" font-size="12" font-weight="800" fill="#0369A1">Air (4)</text>
+                                <text x="42" y="65" text-anchor="middle" font-size="12" font-weight="800" fill="#0369A1">Air (3)</text>
+                                <text x="42" y="89" text-anchor="middle" font-size="12" font-weight="800" fill="#7C2D12">Sirup (2)</text>
+                                <text x="42" y="113" text-anchor="middle" font-size="12" font-weight="800" fill="#7C2D12">Sirup (1)</text>
+                            </g>
+                            <text x="87" y="172" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="14" fill="#065F46">1 Teko = 5 Bagian</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Tombol Mulai -> H02 -->
+                <button onclick="goToPage(2)" class="btn-tactile bg-brand-orange hover:bg-orange-500 text-white font-display font-bold text-xl sm:text-2xl px-10 py-4 rounded-2xl border-3 border-slate-800 shadow-btn-orange inline-flex items-center gap-3 cursor-pointer">
+                    <span>Mulai Belajar</span>
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H02 MENU UTAMA
+        // ==========================================
+        function renderH02() {
+            const cards = [
+                {
+                    target: 3,
+                    badge: 'H03',
+                    title: 'Panduan',
+                    desc: 'Langkah belajar & fungsi tombol navigasi',
+                    bg: 'bg-sky-50 hover:bg-sky-100',
+                    iconBg: 'bg-sky-500',
+                    icon: `<svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>`
+                },
+                {
+                    target: 4,
+                    badge: 'H04',
+                    title: 'Tujuan',
+                    desc: 'Target kemampuan yang akan kamu kuasai',
+                    bg: 'bg-amber-50 hover:bg-amber-100',
+                    iconBg: 'bg-amber-500',
+                    icon: `<svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`
+                },
+                {
+                    target: 5,
+                    badge: 'H05–H11',
+                    title: 'Materi',
+                    desc: 'Pemantik, model batang, Teksas Wonocolo, & rangkuman',
+                    bg: 'bg-orange-50 hover:bg-orange-100',
+                    iconBg: 'bg-brand-orange',
+                    icon: `<svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>`
+                },
+                {
+                    target: 12,
+                    badge: 'H12–H14',
+                    title: 'Kuis',
+                    desc: '3 soal latihan interaktif dengan umpan balik',
+                    bg: 'bg-emerald-50 hover:bg-emerald-100',
+                    iconBg: 'bg-brand-emerald',
+                    icon: `<svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>`
+                },
+                {
+                    target: 15,
+                    badge: 'H15',
+                    title: 'Refleksi',
+                    desc: 'Tinjau prediksi awal & buat soal ceritamu',
+                    bg: 'bg-purple-50 hover:bg-purple-100',
+                    iconBg: 'bg-brand-purple',
+                    icon: `<svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>`
+                },
+                {
+                    target: 16,
+                    badge: 'H16',
+                    title: 'Referensi',
+                    desc: 'Sumber buku ajar & identitas pengembang',
+                    bg: 'bg-slate-50 hover:bg-slate-100',
+                    iconBg: 'bg-slate-700',
+                    icon: `<svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+                }
+            ];
+
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-slate-200">
+                    <div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">Pilih Menu Belajar</h2>
+                        <p class="text-slate-600 font-semibold text-sm sm:text-base">Klik salah satu kartu besar di bawah ini untuk memulai bagian pembelajaran.</p>
+                    </div>
+                    <button onclick="goToPage(1)" class="btn-tactile self-start sm:self-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-slate-800">
+                        ← Kembali ke Cover (H01)
+                    </button>
+                </div>
+
+                <!-- Grid 6 Kartu Navigasi Besar -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                    ${cards.map(c => `
+                        <button onclick="goToPage(${c.target})" class="btn-tactile text-left ${c.bg} border-3 border-slate-800 rounded-2xl p-5 shadow-kid flex flex-col justify-between gap-4 cursor-pointer group">
+                            <div class="flex items-start justify-between w-full">
+                                <div class="${c.iconBg} p-3.5 rounded-2xl border-2 border-slate-800 shadow-sm group-hover:scale-105 transition-transform">
+                                    ${c.icon}
+                                </div>
+                                <span class="bg-white border-2 border-slate-800 text-slate-800 font-display font-bold text-xs px-2.5 py-1 rounded-lg">
+                                    ${c.badge}
+                                </span>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-2xl text-slate-900 mb-1">${c.title}</h3>
+                                <p class="text-sm font-semibold text-slate-700 leading-snug">${c.desc}</p>
+                            </div>
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H03 PANDUAN
+        // ==========================================
+        function renderH03() {
+            const steps = [
+                'Baca masalah cerita dengan teliti.',
+                'Amati model batang atau perbandingan bagian yang tampil.',
+                'Tentukan apakah masalah meminta perbandingan bagian dengan bagian atau bagian dengan keseluruhan.',
+                'Gunakan operasi perkalian atau pembagian untuk menyelesaikannya.',
+                'Gunakan tombol Coba Lagi jika ingin memperbaiki jawabanmu.'
+            ];
+
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="bg-sky-500 text-white p-3 rounded-2xl border-2 border-slate-800 font-display font-bold text-xl">🧭</div>
+                    <div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">Panduan Belajar</h2>
+                        <p class="text-slate-600 font-semibold text-sm sm:text-base">Ikuti 5 langkah mudah berikut saat menyelesaikan masalah rasio:</p>
+                    </div>
+                </div>
+
+                <!-- Daftar 5 Langkah -->
+                <div class="space-y-3">
+                    ${steps.map((step, i) => `
+                        <div class="flex items-start gap-3.5 bg-sky-50/80 border-2 border-sky-300 rounded-2xl p-3.5 sm:p-4">
+                            <span class="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-brand-blue text-white font-display font-bold text-lg flex items-center justify-center border-2 border-slate-800">
+                                ${i + 1}
+                            </span>
+                            <p class="font-bold text-base sm:text-lg text-slate-800 pt-0.5">${step}</p>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <!-- Legenda Navigasi -->
+                <div class="bg-amber-50 border-3 border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mb-3">📌 Legenda Tombol Navigasi</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="bg-white border-2 border-slate-800 rounded-xl p-3 flex items-center gap-3">
+                            <span class="bg-slate-200 border-2 border-slate-800 px-2.5 py-1 rounded-lg font-display font-bold text-xs">Kembali ke Menu</span>
+                            <span class="text-xs sm:text-sm font-bold text-slate-700">Membuka halaman Menu Utama (H02)</span>
+                        </div>
+                        <div class="bg-white border-2 border-slate-800 rounded-xl p-3 flex items-center gap-3">
+                            <span class="bg-brand-orange text-white border-2 border-slate-800 px-2.5 py-1 rounded-lg font-display font-bold text-xs">Lanjut</span>
+                            <span class="text-xs sm:text-sm font-bold text-slate-700">Berpindah ke halaman berikutnya</span>
+                        </div>
+                        <div class="bg-white border-2 border-slate-800 rounded-xl p-3 flex items-center gap-3">
+                            <span class="bg-emerald-200 border-2 border-slate-800 px-2.5 py-1 rounded-lg font-display font-bold text-xs">Selesai</span>
+                            <span class="text-xs sm:text-sm font-bold text-slate-700">Menuju halaman penutup (H17)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H04 TUJUAN PEMBELAJARAN
+        // ==========================================
+        function renderH04() {
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="bg-amber-500 text-white p-3 rounded-2xl border-2 border-slate-800 font-display font-bold text-xl">🎯</div>
+                    <div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">Tujuan Pembelajaran</h2>
+                        <p class="text-slate-600 font-semibold text-sm sm:text-base">Bab 2 Rasio • Subbab 3: Penerapan Rasio</p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-3 border-slate-800 rounded-3xl p-5 sm:p-7 space-y-4">
+                    <p class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed">
+                        “Setelah belajar hari ini, kamu akan mampu menggunakan <span class="bg-amber-200 px-2 py-0.5 rounded-lg border border-slate-800">operasi perkalian dan pembagian</span> untuk menyelesaikan masalah sehari-hari yang berkaitan dengan:”
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-white border-3 border-slate-800 rounded-2xl p-4 shadow-sm flex items-start gap-3.5">
+                            <div class="bg-brand-orange text-white font-display font-bold text-lg w-10 h-10 rounded-xl border-2 border-slate-800 flex items-center justify-center shrink-0">A:B</div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">Rasio Bagian terhadap Bagian</h3>
+                                <p class="text-sm font-semibold text-slate-600 mt-1">Membandingkan banyaknya satu kelompok dengan kelompok lainnya.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border-3 border-slate-800 rounded-2xl p-4 shadow-sm flex items-start gap-3.5">
+                            <div class="bg-brand-blue text-white font-display font-bold text-sm w-12 h-10 rounded-xl border-2 border-slate-800 flex items-center justify-center shrink-0">A:(A+B)</div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">Rasio Bagian terhadap Keseluruhan</h3>
+                                <p class="text-sm font-semibold text-slate-600 mt-1">Membandingkan satu kelompok dengan total seluruh kelompok.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bukti & Apersepsi -->
+                <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div class="text-3xl">💬</div>
+                    <div class="space-y-1">
+                        <h4 class="font-display font-bold text-lg text-sky-900">Ayo Berbagi Pengalaman & Bukti Belajar</h4>
+                        <p class="text-sm sm:text-base font-semibold text-slate-700">
+                            Pernahkah kamu membantu ibu membuat minuman sirup, adonan kue, atau membagi kelereng bersama teman? Kita akan membuktikan pemahaman melalui <strong>model batang kotak satuan</strong> dan <strong>langkah perhitungan yang tepat</strong>!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H05 PEMANTIK MASALAH
+        // ==========================================
+        function selectH05(choice) {
+            state.h05Choice = choice;
+            renderApp();
+        }
+        function submitH05() {
+            const reasonEl = document.getElementById('h05-reason');
+            if (reasonEl) state.h05Reason = reasonEl.value.trim();
+            if (!state.h05Choice) return;
+            state.h05Submitted = true;
+            renderApp();
+        }
+
+        function renderH05() {
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8 space-y-6">
+                <div class="bg-orange-50 border-3 border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <span class="inline-block bg-brand-orange text-white font-display font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-slate-800 mb-2">
+                        🍫 Masalah Pemantik
+                    </span>
+                    <p class="font-bold text-base sm:text-xl text-slate-900 leading-relaxed">
+                        “Untuk membuat <strong>1 teko es cokelat</strong> yang pas rasanya, dibutuhkan <strong>2 sendok bubuk cokelat</strong> dan <strong>3 sendok gula</strong>. Jika Ibu ingin membuat <strong>3 teko es cokelat</strong> dengan rasa yang persis sama, berapa sendok gula yang dibutuhkan? Apakah takarannya ditambah atau dikali?”
+                    </p>
+                </div>
+
+                <!-- Visual SVG: 1 Teko Es Cokelat (2 kotak cokelat + 3 kotak gula) vs 3 Teko Kosong (?) -->
+                <div class="bg-brand-cream border-2 border-slate-800 rounded-2xl p-4">
+                    <svg viewBox="0 0 740 190" class="w-full h-auto max-h-52 mx-auto" role="img" aria-label="Perbandingan 1 teko es cokelat berisi 2 kotak cokelat dan 3 kotak gula dengan 3 teko kosong bertanda tanya">
+                        <!-- Kiri: 1 Teko Es Cokelat -->
+                        <g transform="translate(20, 15)">
+                            <rect x="0" y="0" width="290" height="160" rx="18" fill="#FEF3C7" stroke="#1E293B" stroke-width="3"/>
+                            <text x="145" y="28" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="16" fill="#78350F">1 Teko Es Cokelat Pas</text>
+                            <!-- 2 Kotak Cokelat -->
+                            <rect x="25" y="45" width="44" height="44" fill="url(#pat-choco)" stroke="#1E293B" stroke-width="2.5"/>
+                            <rect x="69" y="45" width="44" height="44" fill="url(#pat-choco)" stroke="#1E293B" stroke-width="2.5"/>
+                            <text x="69" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#78350F">2 Cokelat</text>
+                            <!-- 3 Kotak Gula -->
+                            <rect x="133" y="45" width="44" height="44" fill="url(#pat-dots)" stroke="#1E293B" stroke-width="2.5"/>
+                            <rect x="177" y="45" width="44" height="44" fill="url(#pat-dots)" stroke="#1E293B" stroke-width="2.5"/>
+                            <rect x="221" y="45" width="44" height="44" fill="url(#pat-dots)" stroke="#1E293B" stroke-width="2.5"/>
+                            <text x="199" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">3 Gula</text>
+                            <text x="145" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="#1E293B">Rasio = 2 : 3</text>
+                        </g>
+
+                        <!-- Panah -->
+                        <g transform="translate(332, 95)">
+                            <path d="M 0 -7 L 30 -7 L 30 -16 L 52 0 L 30 16 L 30 7 L 0 7 Z" fill="#FF7A00" stroke="#1E293B" stroke-width="2.5"/>
+                        </g>
+
+                        <!-- Kanan: 3 Teko Kosong Bertanda Tanya -->
+                        <g transform="translate(405, 15)">
+                            <rect x="0" y="0" width="315" height="160" rx="18" fill="#E0F2FE" stroke="#1E293B" stroke-width="3"/>
+                            <text x="157" y="28" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="16" fill="#0369A1">3 Teko Es Cokelat (Rasa Sama)</text>
+                            ${[0, 1, 2].map(i => `
+                                <g transform="translate(${32 + i * 92}, 42)">
+                                    <path d="M 55 20 C 72 20, 72 58, 55 58" fill="none" stroke="#1E293B" stroke-width="4"/>
+                                    <rect x="10" y="10" width="45" height="65" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-dasharray="5,3"/>
+                                    <text x="32" y="50" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="24" fill="#EA580C">?</text>
+                                </g>
+                            `).join('')}
+                            <text x="157" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="#0369A1">Berapa sendok gula yang dibutuhkan?</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Pilihan Prediksi Murid -->
+                <div class="space-y-4">
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">1. Pilih Prediksimu:</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button onclick="selectH05('Ditambah 2 (menjadi 5 sendok)')" class="btn-tactile p-4 rounded-2xl border-3 border-slate-800 text-left font-bold text-base sm:text-lg flex items-center gap-3 cursor-pointer ${state.h05Choice === 'Ditambah 2 (menjadi 5 sendok)' ? 'bg-amber-300 ring-4 ring-amber-400/50' : 'bg-slate-50 hover:bg-amber-50'}">
+                            <span class="w-7 h-7 rounded-full border-2 border-slate-800 bg-white flex items-center justify-center font-display text-sm shrink-0">
+                                ${state.h05Choice === 'Ditambah 2 (menjadi 5 sendok)' ? '✔' : 'A'}
+                            </span>
+                            <span>Ditambah 2 (menjadi 5 sendok)</span>
+                        </button>
+
+                        <button onclick="selectH05('Dikali 3 (menjadi 9 sendok)')" class="btn-tactile p-4 rounded-2xl border-3 border-slate-800 text-left font-bold text-base sm:text-lg flex items-center gap-3 cursor-pointer ${state.h05Choice === 'Dikali 3 (menjadi 9 sendok)' ? 'bg-amber-300 ring-4 ring-amber-400/50' : 'bg-slate-50 hover:bg-amber-50'}">
+                            <span class="w-7 h-7 rounded-full border-2 border-slate-800 bg-white flex items-center justify-center font-display text-sm shrink-0">
+                                ${state.h05Choice === 'Dikali 3 (menjadi 9 sendok)' ? '✔' : 'B'}
+                            </span>
+                            <span>Dikali 3 (menjadi 9 sendok)</span>
+                        </button>
+                    </div>
+
+                    <div>
+                        <label for="h05-reason" class="block font-display font-bold text-base sm:text-lg text-slate-900 mb-1.5">
+                            2. Sebutkan alasanmu (akan ditinjau kembali di halaman Refleksi):
+                        </label>
+                        <input id="h05-reason" type="text" value="${state.h05Reason}" oninput="state.h05Reason = this.value" placeholder="Contoh: Karena setiap teko membutuhkan 3 sendok gula..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-800 font-semibold text-slate-800 focus:outline-none focus:ring-4 focus:ring-sky-300">
+                    </div>
+
+                    <button onclick="submitH05()" ${!state.h05Choice ? 'disabled' : ''} class="btn-tactile bg-brand-blue disabled:opacity-50 text-white font-display font-bold text-base sm:text-lg px-6 py-3 rounded-2xl border-2 border-slate-800 shadow-btn-blue cursor-pointer">
+                        Catat Prediksi Saya
+                    </button>
+
+                    ${state.h05Submitted ? `
+                        <div class="bg-emerald-50 border-3 border-emerald-600 text-emerald-950 rounded-2xl p-4 sm:p-5 font-bold text-base sm:text-lg flex items-start gap-3">
+                            <span class="text-2xl">📝</span>
+                            <p>“Prediksimu sudah dicatat! Agar rasa es cokelat pada ketiga teko tetap sama persis, setiap teko memerlukan takaran yang sama. Mari kita buktikan dengan model batang di halaman berikutnya!”</p>
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H06 RASIO BAGIAN TERHADAP BAGIAN
+        // ==========================================
+        function checkH06() {
+            const vals = [0, 1, 2, 3].map(i => document.getElementById(`h06-in-${i}`).value.trim());
+            state.h06Inputs = vals;
+            if (vals[0] === '4' && vals[1] === '8' && vals[2] === '4' && vals[3] === '12') {
+                state.h06Status = 'correct';
+            } else {
+                state.h06Status = 'wrong';
+            }
+            renderApp();
+        }
+        function resetH06() {
+            state.h06Inputs = ['', '', '', ''];
+            state.h06Status = null;
+            renderApp();
+        }
+
+        function renderH06() {
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8 space-y-6">
+                <div class="bg-sky-50 border-3 border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <span class="inline-block bg-brand-blue text-white font-display font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-slate-800 mb-2">
+                        📊 Rasio Bagian terhadap Bagian
+                    </span>
+                    <p class="font-bold text-base sm:text-xl text-slate-900 leading-relaxed">
+                        “Pada 1 teko es cokelat, perbandingan bubuk cokelat terhadap gula adalah <strong>2 : 3</strong>. Untuk membuat <strong>3 teko</strong>, kedua bagian <strong>dikalikan 3</strong> menjadi <strong>6 : 9</strong>.”
+                    </p>
+                </div>
+
+                <!-- Diagram Batang: 2:3 dikali 3 menjadi 6:9 -->
+                <div class="bg-brand-cream border-2 border-slate-800 rounded-2xl p-4">
+                    <svg viewBox="0 0 760 220" class="w-full h-auto max-h-60 mx-auto" role="img" aria-label="Diagram batang 2 kotak cokelat dan 3 kotak gula dikali 3 menjadi 6 kotak cokelat dan 9 kotak gula">
+                        <!-- Baris 1: 1 Teko (2 : 3) -->
+                        <text x="15" y="42" font-family="Fredoka" font-weight="700" font-size="16" fill="#1E293B">1 Teko (2 : 3)</text>
+                        <g transform="translate(155, 16)">
+                            <!-- 2 Cokelat -->
+                            <rect x="0" y="0" width="38" height="38" fill="url(#pat-choco)" stroke="#1E293B" stroke-width="2.5"/>
+                            <rect x="38" y="0" width="38" height="38" fill="url(#pat-choco)" stroke="#1E293B" stroke-width="2.5"/>
+                            <text x="38" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#78350F">2 Cokelat</text>
+                            <!-- 3 Gula -->
+                            <rect x="92" y="0" width="38" height="38" fill="url(#pat-dots)" stroke="#1E293B" stroke-width="2.5"/>
+                            <rect x="130" y="0" width="38" height="38" fill="url(#pat-dots)" stroke="#1E293B" stroke-width="2.5"/>
+                            <rect x="168" y="0" width="38" height="38" fill="url(#pat-dots)" stroke="#1E293B" stroke-width="2.5"/>
+                            <text x="149" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">3 Gula</text>
+                        </g>
+
+                        <!-- Tanda Dikali 3 -->
+                        <g transform="translate(385, 76)">
+                            <rect x="0" y="0" width="135" height="34" rx="10" fill="#FEF08A" stroke="#1E293B" stroke-width="2.5"/>
+                            <text x="67" y="22" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#1E293B">Kedua sisi × 3</text>
+                        </g>
+
+                        <!-- Baris 2: 3 Teko (6 : 9) -->
+                        <text x="15" y="152" font-family="Fredoka" font-weight="700" font-size="16" fill="#0369A1">3 Teko (6 : 9)</text>
+                        <g transform="translate(155, 126)">
+                            <!-- 6 Cokelat -->
+                            ${[0,1,2,3,4,5].map(i => `
+                                <rect x="${i*36}" y="0" width="36" height="38" fill="url(#pat-choco)" stroke="#1E293B" stroke-width="2.2"/>
+                                <rect x="${i*36 + 9}" y="10" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.2"/>
+                                <text x="${i*36 + 18}" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="#78350F">${i+1}</text>
+                            `).join('')}
+                            <text x="108" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#78350F">2 × 3 = 6 Sendok Cokelat</text>
+
+                            <!-- 9 Gula -->
+                            ${[0,1,2,3,4,5,6,7,8].map(i => `
+                                <rect x="${232 + i*36}" y="0" width="36" height="38" fill="url(#pat-dots)" stroke="#1E293B" stroke-width="2.2"/>
+                                <rect x="${232 + i*36 + 9}" y="10" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.2"/>
+                                <text x="${232 + i*36 + 18}" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="#854D0E">${i+1}</text>
+                            `).join('')}
+                            <text x="394" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">3 × 3 = 9 Sendok Gula</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Latihan Interaktif: Melengkapi Takaran 4 Teko -->
+                <div class="bg-amber-50 border-3 border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">
+                        ✏️ Latihan Terbimbing: Lengkapi takaran jika Ibu ingin membuat <span class="text-brand-orange">4 teko</span> es cokelat!
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white border-2 border-slate-800 rounded-2xl p-4 flex flex-wrap items-center gap-2 font-bold text-base sm:text-lg">
+                            <span>Bubuk Cokelat: 2 ×</span>
+                            <input id="h06-in-0" type="number" value="${state.h06Inputs[0]}" class="w-16 h-11 text-center font-display font-bold text-xl border-2 border-slate-800 rounded-xl bg-amber-50 focus:ring-4 focus:ring-sky-300" aria-label="Pengali cokelat">
+                            <span>=</span>
+                            <input id="h06-in-1" type="number" value="${state.h06Inputs[1]}" class="w-16 h-11 text-center font-display font-bold text-xl border-2 border-slate-800 rounded-xl bg-amber-50 focus:ring-4 focus:ring-sky-300" aria-label="Hasil cokelat">
+                            <span>sendok</span>
+                        </div>
+
+                        <div class="bg-white border-2 border-slate-800 rounded-2xl p-4 flex flex-wrap items-center gap-2 font-bold text-base sm:text-lg">
+                            <span>Gula Pasir: 3 ×</span>
+                            <input id="h06-in-2" type="number" value="${state.h06Inputs[2]}" class="w-16 h-11 text-center font-display font-bold text-xl border-2 border-slate-800 rounded-xl bg-amber-50 focus:ring-4 focus:ring-sky-300" aria-label="Pengali gula">
+                            <span>=</span>
+                            <input id="h06-in-3" type="number" value="${state.h06Inputs[3]}" class="w-16 h-11 text-center font-display font-bold text-xl border-2 border-slate-800 rounded-xl bg-amber-50 focus:ring-4 focus:ring-sky-300" aria-label="Hasil gula">
+                            <span>sendok</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="checkH06()" class="btn-tactile bg-brand-blue text-white font-display font-bold text-base sm:text-lg px-6 py-2.5 rounded-xl border-2 border-slate-800 shadow-btn-blue cursor-pointer">
+                            Periksa Jawaban
+                        </button>
+                        ${state.h06Status ? `
+                            <button onclick="resetH06()" class="btn-tactile bg-slate-200 text-slate-800 font-display font-bold text-base px-5 py-2.5 rounded-xl border-2 border-slate-800 cursor-pointer">
+                                Coba Lagi
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    ${state.h06Status === 'correct' ? `
+                        <div class="bg-emerald-100 border-2 border-emerald-700 text-emerald-950 rounded-2xl p-4 font-bold text-sm sm:text-base">
+                            ✅ “Tepat sekali! Mengalikan kedua bagian dengan bilangan yang sama (× 4) menghasilkan rasio 8 : 12 yang senilai dengan 2 : 3.”
+                        </div>
+                    ` : ''}
+                    ${state.h06Status === 'wrong' ? `
+                        <div class="bg-rose-100 border-2 border-rose-700 text-rose-950 rounded-2xl p-4 font-bold text-sm sm:text-base">
+                            ⚠️ “Periksa kembali pengalinya. Karena dibuat 4 teko, kalikan masing-masing bagian awal (2 dan 3) dengan angka 4. Silakan tekan Coba Lagi.”
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H07 RASIO BAGIAN TERHADAP KESELURUHAN
+        // ==========================================
+        function checkH07() {
+            const a = document.getElementById('h07-in-0').value.trim();
+            const b = document.getElementById('h07-in-1').value.trim();
+            state.h07Inputs = [a, b];
+            if (a === '3' && b === '5') {
+                state.h07Status = 'correct';
+            } else if (a === '3' && b === '2') {
+                state.h07Status = 'wrong_part_part';
+            } else {
+                state.h07Status = 'wrong';
+            }
+            renderApp();
+        }
+        function resetH07() {
+            state.h07Inputs = ['', ''];
+            state.h07Status = null;
+            renderApp();
+        }
+
+        function renderH07() {
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8 space-y-6">
+                <div class="bg-purple-50 border-3 border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <span class="inline-block bg-brand-purple text-white font-display font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-slate-800 mb-2">
+                        🏫 Rasio Bagian terhadap Keseluruhan
+                    </span>
+                    <p class="font-bold text-base sm:text-xl text-slate-900 leading-relaxed">
+                        “Di kelas VI terdapat <strong>12 murid laki-laki</strong> dan <strong>18 murid perempuan</strong>. Jumlah keseluruhan = <strong>30 murid</strong>. Rasio laki-laki : seluruh murid = <strong>12 : 30</strong>, disederhanakan (÷ 6) menjadi <strong>2 : 5</strong>.”
+                    </p>
+                </div>
+
+                <!-- Diagram Batang: 12 Laki-laki + 18 Perempuan = 30 Keseluruhan -> 2 dari 5 bagian -->
+                <div class="bg-brand-cream border-2 border-slate-800 rounded-2xl p-4">
+                    <svg viewBox="0 0 760 225" class="w-full h-auto max-h-60 mx-auto" role="img" aria-label="Diagram batang 12 kotak laki-laki dan 18 kotak perempuan dengan total 30 murid disederhanakan menjadi 2 dari 5 bagian">
+                        <!-- Kurung Kurawal Keseluruhan = 30 Murid -->
+                        <path d="M 30 38 C 30 22, 380 28, 380 14 C 380 28, 730 22, 730 38" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="255" y="0" width="250" height="24" rx="8" fill="#FEF08A" stroke="#1E293B" stroke-width="2"/>
+                        <text x="380" y="16" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="13" fill="#1E293B">Keseluruhan = 30 Murid</text>
+
+                        <!-- Baris Atas: 30 Kotak Satuan (12 Laki-laki + 18 Perempuan) -->
+                        <g transform="translate(30, 46)">
+                            ${Array.from({length: 12}).map((_, i) => `
+                                <rect x="${i * 23.3}" y="0" width="23.3" height="36" fill="url(#pat-vert)" stroke="#1E293B" stroke-width="1.8"/>
+                            `).join('')}
+                            ${Array.from({length: 18}).map((_, i) => `
+                                <rect x="${279.6 + i * 23.3}" y="0" width="23.3" height="36" fill="url(#pat-cross)" stroke="#1E293B" stroke-width="1.8"/>
+                            `).join('')}
+                            <rect x="0" y="42" width="279.6" height="24" rx="6" fill="#DBEAFE" stroke="#1E40AF" stroke-width="1.5"/>
+                            <text x="140" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">12 Laki-laki (Arsir Garis)</text>
+                            <rect x="279.6" y="42" width="419.4" height="24" rx="6" fill="#FCE7F3" stroke="#9D174D" stroke-width="1.5"/>
+                            <text x="489" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#831843">18 Perempuan (Arsir Silang)</text>
+                        </g>
+
+                        <!-- Panah Penyederhanaan ÷ 6 -->
+                        <g transform="translate(275, 118)">
+                            <rect x="0" y="0" width="210" height="28" rx="10" fill="#E0F2FE" stroke="#1E293B" stroke-width="2"/>
+                            <text x="105" y="19" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="13" fill="#0369A1">Disederhanakan (÷ 6) → 5 Bagian</text>
+                        </g>
+
+                        <!-- Baris Bawah: 5 Bagian Besar (2 Laki-laki : 3 Perempuan) -->
+                        <g transform="translate(30, 155)">
+                            ${[0, 1].map(i => `
+                                <rect x="${i * 139.8}" y="0" width="139.8" height="40" fill="url(#pat-vert)" stroke="#1E293B" stroke-width="2.5"/>
+                                <rect x="${i * 139.8 + 46}" y="8" width="48" height="24" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+                                <text x="${i * 139.8 + 70}" y="24" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="13" fill="#1E3A8A">Laki-laki</text>
+                            `).join('')}
+                            ${[2, 3, 4].map(i => `
+                                <rect x="${i * 139.8}" y="0" width="139.8" height="40" fill="url(#pat-cross)" stroke="#1E293B" stroke-width="2.5"/>
+                                <rect x="${i * 139.8 + 38}" y="8" width="64" height="24" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+                                <text x="${i * 139.8 + 70}" y="24" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="13" fill="#831843">Perempuan</text>
+                            `).join('')}
+                            <text x="350" y="58" text-anchor="middle" font-size="13" font-weight="800" fill="#1E293B">Laki-laki : Seluruh Murid = 2 : 5</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Latihan: Rasio Murid Perempuan terhadap Seluruh Murid -->
+                <div class="bg-amber-50 border-3 border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">
+                        ✏️ Latihan: Tentukan rasio paling sederhana dari <span class="text-brand-purple">murid perempuan terhadap seluruh murid</span>!
+                    </h3>
+
+                    <div class="bg-white border-2 border-slate-800 rounded-2xl p-4 inline-flex flex-wrap items-center gap-3 font-bold text-base sm:text-lg">
+                        <span>Perempuan : Seluruh Murid =</span>
+                        <input id="h07-in-0" type="number" value="${state.h07Inputs[0]}" class="w-16 h-11 text-center font-display font-bold text-xl border-2 border-slate-800 rounded-xl bg-purple-50 focus:ring-4 focus:ring-sky-300" aria-label="Angka perbandingan perempuan">
+                        <span class="font-display text-2xl">:</span>
+                        <input id="h07-in-1" type="number" value="${state.h07Inputs[1]}" class="w-16 h-11 text-center font-display font-bold text-xl border-2 border-slate-800 rounded-xl bg-purple-50 focus:ring-4 focus:ring-sky-300" aria-label="Angka perbandingan seluruh murid">
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="checkH07()" class="btn-tactile bg-brand-blue text-white font-display font-bold text-base sm:text-lg px-6 py-2.5 rounded-xl border-2 border-slate-800 shadow-btn-blue cursor-pointer">
+                            Periksa Jawaban
+                        </button>
+                        ${state.h07Status ? `
+                            <button onclick="resetH07()" class="btn-tactile bg-slate-200 text-slate-800 font-display font-bold text-base px-5 py-2.5 rounded-xl border-2 border-slate-800 cursor-pointer">
+                                Coba Lagi
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    ${state.h07Status === 'correct' ? `
+                        <div class="bg-emerald-100 border-2 border-emerald-700 text-emerald-950 rounded-2xl p-4 font-bold text-sm sm:text-base">
+                            ✅ “Hebat! 18 murid perempuan dari 30 seluruh murid (18 : 30) disederhanakan dengan dibagi 6 menjadi 3 : 5.”
+                        </div>
+                    ` : ''}
+                    ${state.h07Status === 'wrong_part_part' ? `
+                        <div class="bg-amber-100 border-2 border-amber-700 text-amber-950 rounded-2xl p-4 font-bold text-sm sm:text-base">
+                            ⚠️ “Hati-hati! 3 : 2 adalah rasio perempuan terhadap laki-laki. Soal meminta perbandingan terhadap seluruh murid (30 orang). Tekan Coba Lagi.”
+                        </div>
+                    ` : ''}
+                    ${state.h07Status === 'wrong' ? `
+                        <div class="bg-rose-100 border-2 border-rose-700 text-rose-950 rounded-2xl p-4 font-bold text-sm sm:text-base">
+                            ⚠️ “Belum tepat. Bandingkan 18 murid perempuan dengan 30 seluruh murid (18 : 30), lalu sederhanakan dengan membagi kedua bilangan dengan 6. Tekan Coba Lagi.”
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H08 BUKAN CONTOH (PENJUMLAHAN VS PERKALIAN)
+        // ==========================================
+        function selectH08(choice) {
+            state.h08Choice = choice;
+            state.h08Status = choice === 'Tidak, rasionya berubah' ? 'correct' : 'wrong';
+            renderApp();
+        }
+        function resetH08() {
+            state.h08Choice = null;
+            state.h08Status = null;
+            renderApp();
+        }
+
+        function renderH08() {
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8 space-y-6">
+                <div class="bg-rose-50 border-3 border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <span class="inline-block bg-rose-600 text-white font-display font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-slate-800 mb-2">
+                        ⚠️ Bukan Contoh (Waspada Jebakan Penjumlahan!)
+                    </span>
+                    <p class="font-bold text-base sm:text-xl text-slate-900 leading-relaxed">
+                        “Rasio banyak kelereng <strong>Andi</strong> dan <strong>Budi</strong> adalah <strong>3 : 4</strong>. Jika kelereng Andi <strong>bertambah 2 butir</strong> menjadi 5 butir, apakah kelereng Budi juga bertambah 2 butir menjadi 6 butir agar rasionya tetap sama?”
+                    </p>
+                </div>
+
+                <!-- Visual SVG: Perbandingan Kondisi Awal (3 : 4) vs Jika Ditambah 2 (5 : 6) -->
+                <div class="bg-brand-cream border-2 border-slate-800 rounded-2xl p-4">
+                    <svg viewBox="0 0 760 205" class="w-full h-auto max-h-56 mx-auto" role="img" aria-label="Perbandingan diagram batang awal 3 banding 4 dan kondisi jika ditambah 2 menjadi 5 banding 6">
+                        <!-- Kiri: Kondisi Awal 3 : 4 -->
+                        <g transform="translate(20, 15)">
+                            <rect x="0" y="0" width="330" height="175" rx="18" fill="#F0FDF4" stroke="#1E293B" stroke-width="3"/>
+                            <text x="165" y="28" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="16" fill="#065F46">Kondisi Awal (3 : 4)</text>
+                            
+                            <text x="20" y="72" font-weight="800" font-size="14" fill="#065F46">Andi (3):</text>
+                            ${[0,1,2].map(i => `<rect x="${95 + i*42}" y="48" width="42" height="36" fill="url(#pat-andi)" stroke="#1E293B" stroke-width="2.5"/>`).join('')}
+
+                            <text x="20" y="128" font-weight="800" font-size="14" fill="#4C1D95">Budi (4):</text>
+                            ${[0,1,2,3].map(i => `<rect x="${95 + i*42}" y="104" width="42" height="36" fill="url(#pat-budi)" stroke="#1E293B" stroke-width="2.5"/>`).join('')}
+                        </g>
+
+                        <!-- Kanan: Jika Ditambah 2 (5 : 6) -->
+                        <g transform="translate(380, 15)">
+                            <rect x="0" y="0" width="360" height="175" rx="18" fill="#FFF1F2" stroke="#1E293B" stroke-width="3"/>
+                            <text x="180" y="28" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="16" fill="#9F1239">Jika Masing-Masing +2 (5 : 6)</text>
+                            
+                            <text x="16" y="72" font-weight="800" font-size="14" fill="#065F46">Andi (5):</text>
+                            ${[0,1,2].map(i => `<rect x="${85 + i*38}" y="48" width="38" height="36" fill="url(#pat-andi)" stroke="#1E293B" stroke-width="2.2"/>`).join('')}
+                            ${[3,4].map(i => `
+                                <rect x="${85 + i*38}" y="48" width="38" height="36" fill="#FECDD3" stroke="#BE123C" stroke-width="2.2" stroke-dasharray="4,2"/>
+                                <text x="${85 + i*38 + 19}" y="71" text-anchor="middle" font-size="12" font-weight="800" fill="#9F1239">+1</text>
+                            `).join('')}
+
+                            <text x="16" y="128" font-weight="800" font-size="14" fill="#4C1D95">Budi (6):</text>
+                            ${[0,1,2,3].map(i => `<rect x="${85 + i*38}" y="104" width="38" height="36" fill="url(#pat-budi)" stroke="#1E293B" stroke-width="2.2"/>`).join('')}
+                            ${[4,5].map(i => `
+                                <rect x="${85 + i*38}" y="104" width="38" height="36" fill="#FECDD3" stroke="#BE123C" stroke-width="2.2" stroke-dasharray="4,2"/>
+                                <text x="${85 + i*38 + 19}" y="127" text-anchor="middle" font-size="12" font-weight="800" fill="#9F1239">+1</text>
+                            `).join('')}
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Pilihan Jawaban & Penjelasan -->
+                <div class="space-y-4">
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">Pilih Jawabanmu:</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button onclick="selectH08('Ya, rasionya tetap sama')" class="btn-tactile p-4 rounded-2xl border-3 border-slate-800 text-left font-bold text-base sm:text-lg flex items-center gap-3 cursor-pointer ${state.h08Choice === 'Ya, rasionya tetap sama' ? 'bg-rose-200 ring-4 ring-rose-400/40' : 'bg-slate-50 hover:bg-amber-50'}">
+                            <span class="w-8 h-8 rounded-xl border-2 border-slate-800 bg-white flex items-center justify-center font-display shrink-0">A</span>
+                            <span>Ya, rasionya tetap sama</span>
+                        </button>
+
+                        <button onclick="selectH08('Tidak, rasionya berubah')" class="btn-tactile p-4 rounded-2xl border-3 border-slate-800 text-left font-bold text-base sm:text-lg flex items-center gap-3 cursor-pointer ${state.h08Choice === 'Tidak, rasionya berubah' ? 'bg-emerald-200 ring-4 ring-emerald-400/40' : 'bg-slate-50 hover:bg-amber-50'}">
+                            <span class="w-8 h-8 rounded-xl border-2 border-slate-800 bg-white flex items-center justify-center font-display shrink-0">B</span>
+                            <span>Tidak, rasionya berubah</span>
+                        </button>
+                    </div>
+
+                    <div>
+                        <label for="h08-reason" class="block font-display font-bold text-base text-slate-800 mb-1">Jelaskan alasan singkatmu kepada teman atau guru:</label>
+                        <input id="h08-reason" type="text" value="${state.h08Reason}" oninput="state.h08Reason = this.value" placeholder="Tuliskan alasanmu..." class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-800 font-semibold">
+                    </div>
+
+                    ${state.h08Status === 'correct' ? `
+                        <div class="bg-emerald-100 border-2 border-emerald-700 text-emerald-950 rounded-2xl p-4 font-bold text-sm sm:text-base">
+                            ✅ “Benar sekali! Rasio menggunakan operasi perkalian atau pembagian, bukan penjumlahan. Tidak ada bilangan bulat yang jika dikalikan 3 hasilnya 5 dan dikalikan 4 hasilnya 6. Jadi, 3 : 4 tidak senilai dengan 5 : 6.”
+                        </div>
+                    ` : ''}
+                    ${state.h08Status === 'wrong' ? `
+                        <div class="bg-rose-100 border-2 border-rose-700 text-rose-950 rounded-2xl p-4 font-bold text-sm sm:text-base space-y-3">
+                            <p>⚠️ “Coba cek kembali! Jika 3 dikali 2 hasilnya 6, bukan 5. Menambah jumlah yang sama (+2) pada kedua sisi mengubah perbandingan. Tekan Coba Lagi.”</p>
+                            <button onclick="resetH08()" class="btn-tactile bg-white border-2 border-slate-800 text-slate-800 font-display font-bold text-sm px-4 py-1.5 rounded-xl cursor-pointer">
+                                Coba Lagi
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H09 PENERAPAN MASALAH SEHARI-HARI
+        // ==========================================
+        function checkH09() {
+            const vals = [0, 1, 2, 3, 4].map(i => document.getElementById(`h09-in-${i}`).value.trim());
+            state.h09Inputs = vals;
+            // Kunci: 7; 7, 5; 5, 10
+            if (vals[0] === '7' && vals[1] === '7' && vals[2] === '5' && vals[3] === '5' && vals[4] === '10') {
+                state.h09Status = 'correct';
+            } else {
+                state.h09Status = 'wrong';
+            }
+            renderApp();
+        }
+        function resetH09() {
+            state.h09Inputs = ['', '', '', '', ''];
+            state.h09Status = null;
+            renderApp();
+        }
+
+        function renderH09() {
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8 space-y-6">
+                <div class="bg-emerald-50 border-3 border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="bg-brand-emerald text-white font-display font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-slate-800">
+                            🍎🍊 Penerapan Masalah Sehari-hari
+                        </span>
+                        <span class="text-xs font-extrabold text-emerald-900 bg-white border border-emerald-400 px-2.5 py-1 rounded-lg">
+                            📓 Aktivitas Buku Catatan: Gambar model batangnya di bukumu!
+                        </span>
+                    </div>
+                    <p class="font-bold text-base sm:text-xl text-slate-900 leading-relaxed">
+                        “Dalam sebuah keranjang terdapat <strong>35 buah apel dan jeruk</strong>. Rasio banyak <strong>apel terhadap jeruk</strong> adalah <strong>2 : 5</strong>. Berapa banyak <strong>buah apel</strong> di dalam keranjang tersebut?”
+                    </p>
+                </div>
+
+                <!-- Diagram Batang Terpadu: 2 Kotak Apel (Garis Miring) + 5 Kotak Jeruk (Titik-titik) = 7 Bagian = 35 Buah -->
+                <div class="bg-brand-cream border-2 border-slate-800 rounded-2xl p-4">
+                    <svg viewBox="0 0 760 190" class="w-full h-auto max-h-52 mx-auto" role="img" aria-label="Diagram batang terpadu 2 kotak apel berpola garis miring dan 5 kotak jeruk berpola titik-titik dengan total 7 bagian sama dengan 35 buah">
+                        <!-- Kurung Kurawal Keseluruhan = 35 Buah -->
+                        <path d="M 60 44 C 60 28, 380 34, 380 18 C 380 34, 700 28, 700 44" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="240" y="2" width="280" height="28" rx="8" fill="#FEF08A" stroke="#1E293B" stroke-width="2"/>
+                        <text x="380" y="21" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#1E293B">Keseluruhan = 7 Bagian = 35 Buah</text>
+
+                        <!-- 7 Kotak Satuan Sama Besar (2 Apel + 5 Jeruk) -->
+                        <g transform="translate(60, 56)">
+                            <!-- 2 Kotak Apel (Merah Berarsir) -->
+                            ${[0, 1].map(i => `
+                                <rect x="${i * 91.4}" y="0" width="91.4" height="58" fill="url(#pat-apple)" stroke="#1E293B" stroke-width="3"/>
+                                <rect x="${i * 91.4 + 22}" y="15" width="48" height="28" rx="6" fill="#FFFFFF" stroke="#7F1D1D" stroke-width="1.5"/>
+                                <text x="${i * 91.4 + 45.7}" y="34" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#991B1B">Apel</text>
+                            `).join('')}
+
+                            <!-- 5 Kotak Jeruk (Oranye Berbintik) -->
+                            ${[2, 3, 4, 5, 6].map(i => `
+                                <rect x="${i * 91.4}" y="0" width="91.4" height="58" fill="url(#pat-orange-fruit)" stroke="#1E293B" stroke-width="3"/>
+                                <rect x="${i * 91.4 + 20}" y="15" width="52" height="28" rx="6" fill="#FFFFFF" stroke="#7C2D12" stroke-width="1.5"/>
+                                <text x="${i * 91.4 + 45.7}" y="34" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#9A3412">Jeruk</text>
+                            `).join('')}
+
+                            <!-- Label Bawah Bagian -->
+                            <rect x="0" y="70" width="182.8" height="32" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+                            <text x="91.4" y="91" text-anchor="middle" font-size="13" font-weight="800" fill="#991B1B">Apel = 2 bagian (?)</text>
+
+                            <rect x="182.8" y="70" width="457" height="32" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="2"/>
+                            <text x="411.3" y="91" text-anchor="middle" font-size="13" font-weight="800" fill="#9A3412">Jeruk = 5 bagian</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Latihan Terbimbing 5 Kotak Langkah -->
+                <div class="bg-sky-50 border-3 border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">
+                        ✏️ Latihan Terbimbing: Lengkapi 3 langkah penyelesaian di bawah ini!
+                    </h3>
+
+                    <div class="space-y-3 font-bold text-base sm:text-lg">
+                        <!-- Langkah 1 -->
+                        <div class="bg-white border-2 border-slate-800 rounded-2xl p-3.5 flex flex-wrap items-center gap-2">
+                            <span class="bg-brand-blue text-white text-xs font-display px-2.5 py-1 rounded-lg">Langkah 1</span>
+                            <span>Jumlah total bagian = 2 + 5 =</span>
+                            <input id="h09-in-0" type="number" value="${state.h09Inputs[0]}" class="w-16 h-10 text-center font-display font-bold text-xl border-2 border-slate-800 rounded-xl bg-amber-50" aria-label="Jumlah total bagian">
+                            <span>bagian</span>
+                        </div>
+
+                        <!-- Langkah 2 -->
+                        <div class="bg-white border-2 border-slate-800 rounded-2xl p-3.5 flex flex-wrap items-center gap-2">
+                            <span class="bg-brand-blue text-white text-xs font-display px-2.5 py-1 rounded-lg">Langkah 2</span>
+                            <span>Nilai 1 bagian = 35 ÷</span>
+                            <input id="h09-in-1" type="number" value="${state.h09Inputs[1]}" class="w-16 h-10 text-center font-display font-bold text-xl border-2 border-slate-800 rounded-xl bg-amber-50" aria-label="Pembagi total bagian">
+                            <span>=</span>
+                            <input id="h09-in-2" type="number" value="${state.h09Inputs[2]}" class="w-16 h-10 text-center font-display font-bold text-xl border-2 border-slate-800 rounded-xl bg-amber-50" aria-label="Nilai satu bagian">
+                            <span>buah</span>
+                        </div>
+
+                        <!-- Langkah 3 -->
+                        <div class="bg-white border-2 border-slate-800 rounded-2xl p-3.5 flex flex-wrap items-center gap-2">
+                            <span class="bg-brand-orange text-white text-xs font-display px-2.5 py-1 rounded-lg">Langkah 3</span>
+                            <span>Banyak buah apel = 2 ×</span>
+                            <input id="h09-in-3" type="number" value="${state.h09Inputs[3]}" class="w-16 h-10 text-center font-display font-bold text-xl border-2 border-slate-800 rounded-xl bg-amber-50" aria-label="Pengali nilai satu bagian">
+                            <span>=</span>
+                            <input id="h09-in-4" type="number" value="${state.h09Inputs[4]}" class="w-16 h-10 text-center font-display font-bold text-xl border-2 border-slate-800 rounded-xl bg-amber-50" aria-label="Banyak buah apel">
+                            <span>buah apel</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="checkH09()" class="btn-tactile bg-brand-blue text-white font-display font-bold text-base sm:text-lg px-6 py-2.5 rounded-xl border-2 border-slate-800 shadow-btn-blue cursor-pointer">
+                            Periksa Jawaban
+                        </button>
+                        ${state.h09Status ? `
+                            <button onclick="resetH09()" class="btn-tactile bg-slate-200 text-slate-800 font-display font-bold text-base px-5 py-2.5 rounded-xl border-2 border-slate-800 cursor-pointer">
+                                Coba Lagi
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    ${state.h09Status === 'correct' ? `
+                        <div class="bg-emerald-100 border-2 border-emerald-700 text-emerald-950 rounded-2xl p-4 font-bold text-sm sm:text-base">
+                            ✅ “Luar biasa! Karena total 7 bagian bernilai 35 buah, maka setiap 1 bagian bernilai 5 buah (35 ÷ 7 = 5). Jadi, banyak apel adalah 2 × 5 = 10 buah.”
+                        </div>
+                    ` : ''}
+                    ${state.h09Status === 'wrong' ? `
+                        <div class="bg-rose-100 border-2 border-rose-700 text-rose-950 rounded-2xl p-4 font-bold text-sm sm:text-base space-y-2">
+                            <p>⚠️ “Jangan langsung membagi 35 dengan 2! Karena 35 adalah jumlah seluruh buah, jumlahkan dulu bagian apel dan jeruk (2 + 5 = 7), lalu bagi 35 dengan 7. Tekan Coba Lagi atau pelajari kembali materi Rasio Bagian terhadap Keseluruhan.”</p>
+                            <button onclick="goToPage(7)" class="btn-tactile bg-white border-2 border-slate-800 text-slate-800 text-xs sm:text-sm px-3.5 py-1.5 rounded-xl font-display font-bold">
+                                📖 Pelajari Kembali Rasio Bagian terhadap Keseluruhan (H07)
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H10 SISIPAN KONTEKS LOKAL: TEKSAS WONOCOLO BOJONEGORO
+        // ==========================================
+        function checkH10Wonocolo() {
+            const vals = [0, 1, 2, 3].map(i => document.getElementById(`h10w-in-${i}`).value.trim());
+            state.h10WonocoloInputs = vals;
+            // Kunci: Minyak : Air = 1 : 4 | Minyak : Total Cairan = 1 : 5
+            if (vals[0] === '1' && vals[1] === '4' && vals[2] === '1' && vals[3] === '5') {
+                state.h10WonocoloStatus = 'correct';
+            } else {
+                state.h10WonocoloStatus = 'wrong';
+            }
+            renderApp();
+        }
+        function resetH10Wonocolo() {
+            state.h10WonocoloInputs = ['', '', '', ''];
+            state.h10WonocoloStatus = null;
+            renderApp();
+        }
+
+        function renderH10Wonocolo() {
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8 space-y-6">
+                <!-- Header Konteks Lokal Bojonegoro -->
+                <div class="bg-amber-50 border-3 border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="bg-stone-800 text-amber-400 font-display font-bold text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-slate-800">
+                            🛢️ Konteks Lokal Bojonegoro • Geopark Teksas Wonocolo
+                        </span>
+                    </div>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-2">
+                        Perbandingan Komposisi Cairan (Minyak vs. Air)
+                    </h2>
+                    <p class="font-bold text-sm sm:text-lg text-slate-800 leading-relaxed">
+                        Saat penambang menimba cairan dari sumur tua di <strong>Teksas Wonocolo, Bojonegoro</strong>, hasil yang keluar adalah campuran <strong>minyak mentah</strong> dan <strong>air asin (brine)</strong>. Misalnya, dalam satu drum penampungan berkapasitas <strong>200 liter</strong>, terkumpul <strong>40 liter minyak mentah</strong> dan <strong>160 liter air</strong>.
+                    </p>
+                </div>
+
+                <!-- Grid Foto Nyata Teksas Wonocolo + Penjelasan Rasio -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                    <!-- Kartu Foto Nyata Teksas Wonocolo -->
+                    <div class="lg:col-span-5 bg-stone-100 border-3 border-slate-800 rounded-2xl p-3 flex flex-col justify-between">
+                        <div class="relative rounded-xl overflow-hidden border-2 border-slate-800 bg-stone-200 aspect-[16/10]">
+                            <img 
+                                src="https://bojonegorokab.go.id/storage/photos/shares/teksas-wonocolo.jpg" 
+                                alt="Wisata Geopark Sumur Minyak Tua Teksas Wonocolo Bojonegoro" 
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x375/292524/FBBF24?text=Geopark+Teksas+Wonocolo+Bojonegoro';"
+                            />
+                        </div>
+                        <p class="text-xs font-extrabold text-stone-700 text-center mt-2.5">
+                            📍 Sumur Minyak Tua Teksas Wonocolo, Kec. Kedewan, Kab. Bojonegoro
+                        </p>
+                    </div>
+
+                    <!-- Kartu Analisis Perbandingan -->
+                    <div class="lg:col-span-7 flex flex-col justify-between gap-3">
+                        <div class="bg-stone-50 border-2 border-slate-800 rounded-2xl p-4">
+                            <span class="inline-block bg-amber-300 border border-slate-800 text-slate-900 font-display font-bold text-xs px-2.5 py-0.5 rounded-md mb-1">
+                                1. Rasio Bagian terhadap Bagian
+                            </span>
+                            <h3 class="font-display font-bold text-lg text-slate-900">Minyak Mentah : Air Asin</h3>
+                            <p class="font-bold text-sm sm:text-base text-slate-700 mt-1">
+                                40 liter : 160 liter → disederhanakan (÷ 40) menjadi <span class="bg-amber-200 px-2 py-0.5 rounded border border-slate-800 text-slate-900">1 : 4</span>.
+                            </p>
+                        </div>
+
+                        <div class="bg-sky-50 border-2 border-slate-800 rounded-2xl p-4">
+                            <span class="inline-block bg-sky-300 border border-slate-800 text-slate-900 font-display font-bold text-xs px-2.5 py-0.5 rounded-md mb-1">
+                                2. Rasio Bagian terhadap Keseluruhan
+                            </span>
+                            <h3 class="font-display font-bold text-lg text-slate-900">Minyak Mentah : Total Cairan Drum</h3>
+                            <p class="font-bold text-sm sm:text-base text-slate-700 mt-1">
+                                40 liter : 200 liter → disederhanakan (÷ 40) menjadi <span class="bg-sky-200 px-2 py-0.5 rounded border border-slate-800 text-slate-900">1 : 5</span> (artinya <strong>20%</strong> dari hasil timbaan adalah minyak mentah).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diagram Batang Drum 200 Liter (5 Bagian @ 40 Liter) -->
+                <div class="bg-brand-cream border-2 border-slate-800 rounded-2xl p-4">
+                    <svg viewBox="0 0 760 185" class="w-full h-auto max-h-52 mx-auto" role="img" aria-label="Diagram batang drum 200 liter terdiri dari 1 kotak minyak mentah 40 liter dan 4 kotak air asin 160 liter">
+                        <!-- Kurung Kurawal Keseluruhan = 200 Liter -->
+                        <path d="M 60 42 C 60 28, 380 32, 380 18 C 380 32, 700 28, 700 42" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="220" y="2" width="320" height="28" rx="8" fill="#FEF08A" stroke="#1E293B" stroke-width="2"/>
+                        <text x="380" y="21" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#1E293B">Total 1 Drum = 5 Bagian = 200 Liter</text>
+
+                        <!-- 5 Kotak Satuan (1 Minyak + 4 Air) -->
+                        <g transform="translate(60, 52)">
+                            <!-- 1 Kotak Minyak Mentah (40 L) -->
+                            <rect x="0" y="0" width="128" height="58" fill="url(#pat-oil)" stroke="#1E293B" stroke-width="3"/>
+                            <rect x="18" y="14" width="92" height="30" rx="6" fill="#292524" stroke="#F59E0B" stroke-width="1.8"/>
+                            <text x="64" y="34" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="13" fill="#FBBF24">Minyak (40 L)</text>
+
+                            <!-- 4 Kotak Air Asin (@ 40 L = 160 L) -->
+                            ${[1, 2, 3, 4].map(i => `
+                                <rect x="${i * 128}" y="0" width="128" height="58" fill="url(#pat-brine)" stroke="#1E293B" stroke-width="3"/>
+                                <rect x="${i * 128 + 22}" y="14" width="84" height="30" rx="6" fill="#E0F2FE" stroke="#0C4A6E" stroke-width="1.8"/>
+                                <text x="${i * 128 + 64}" y="34" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="13" fill="#0C4A6E">Air (40 L)</text>
+                            `).join('')}
+
+                            <!-- Label Bagian Bawah -->
+                            <rect x="0" y="70" width="128" height="32" rx="8" fill="#292524" stroke="#1E293B" stroke-width="2"/>
+                            <text x="64" y="91" text-anchor="middle" font-size="13" font-weight="800" fill="#FBBF24">Minyak = 1 bagian</text>
+
+                            <rect x="128" y="70" width="512" height="32" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+                            <text x="384" y="91" text-anchor="middle" font-size="13" font-weight="800" fill="#0C4A6E">Air Asin (Brine) = 4 bagian (160 Liter)</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Cek Pemahaman Singkat Konteks Wonocolo -->
+                <div class="bg-stone-100 border-3 border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                    <h3 class="font-display font-bold text-lg text-slate-900">
+                        ✏️ Uji Pemahaman Konteks Wonocolo: Tuliskan bentuk rasio paling sederhananya!
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-bold text-base">
+                        <div class="bg-white border-2 border-slate-800 rounded-xl p-3.5 flex flex-wrap items-center gap-2">
+                            <span>Minyak : Air =</span>
+                            <input id="h10w-in-0" type="number" value="${state.h10WonocoloInputs[0]}" class="w-14 h-10 text-center font-display font-bold text-lg border-2 border-slate-800 rounded-lg bg-amber-50" aria-label="Bagian minyak">
+                            <span>:</span>
+                            <input id="h10w-in-1" type="number" value="${state.h10WonocoloInputs[1]}" class="w-14 h-10 text-center font-display font-bold text-lg border-2 border-slate-800 rounded-lg bg-sky-50" aria-label="Bagian air">
+                        </div>
+
+                        <div class="bg-white border-2 border-slate-800 rounded-xl p-3.5 flex flex-wrap items-center gap-2">
+                            <span>Minyak : Total Cairan =</span>
+                            <input id="h10w-in-2" type="number" value="${state.h10WonocoloInputs[2]}" class="w-14 h-10 text-center font-display font-bold text-lg border-2 border-slate-800 rounded-lg bg-amber-50" aria-label="Bagian minyak keseluruhan">
+                            <span>:</span>
+                            <input id="h10w-in-3" type="number" value="${state.h10WonocoloInputs[3]}" class="w-14 h-10 text-center font-display font-bold text-lg border-2 border-slate-800 rounded-lg bg-emerald-50" aria-label="Bagian total cairan">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="checkH10Wonocolo()" class="btn-tactile bg-brand-blue text-white font-display font-bold text-base px-5 py-2.5 rounded-xl border-2 border-slate-800 shadow-btn-blue cursor-pointer">
+                            Periksa Jawaban
+                        </button>
+                        ${state.h10WonocoloStatus ? `
+                            <button onclick="resetH10Wonocolo()" class="btn-tactile bg-slate-200 text-slate-800 font-display font-bold text-base px-4 py-2.5 rounded-xl border-2 border-slate-800 cursor-pointer">
+                                Coba Lagi
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    ${state.h10WonocoloStatus === 'correct' ? `
+                        <div class="bg-emerald-100 border-2 border-emerald-700 text-emerald-950 rounded-xl p-4 font-bold text-sm sm:text-base">
+                            ✅ “Hebat! Kamu berhasil membedakan rasio bagian terhadap bagian (Minyak : Air = 1 : 4) dan rasio bagian terhadap keseluruhan (Minyak : Total Cairan = 1 : 5) dari hasil sumur tua Teksas Wonocolo!”
+                        </div>
+                    ` : ''}
+                    ${state.h10WonocoloStatus === 'wrong' ? `
+                        <div class="bg-rose-100 border-2 border-rose-700 text-rose-950 rounded-xl p-4 font-bold text-sm sm:text-base">
+                            ⚠️ “Periksa kembali diagram batang di atas! Minyak ada 1 bagian (40 L), air ada 4 bagian (160 L), dan seluruh cairan drum ada 5 bagian (200 L). Tekan Coba Lagi.”
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H11 RANGKUMAN PETA KONSEP 2 KOLOM
+        // ==========================================
+        function renderH10() {
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8 space-y-6">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="inline-block bg-amber-200 border-2 border-slate-800 font-display font-bold text-xs sm:text-sm px-3 py-1 rounded-full mb-2">
+                        🗺️ Peta Konsep Rangkuman Materi
+                    </span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">4 Kunci Utama Penerapan Rasio</h2>
+                </div>
+
+                <!-- Peta Konsep 2 Kolom -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Kolom 1: Jenis Perbandingan Rasio -->
+                    <div class="bg-sky-50 border-3 border-slate-800 rounded-3xl p-5 space-y-4">
+                        <div class="bg-brand-blue text-white font-display font-bold text-lg px-4 py-2 rounded-xl border-2 border-slate-800 text-center">
+                            Kolom 1: Jenis Perbandingan Rasio
+                        </div>
+
+                        <div class="bg-white border-2 border-slate-800 rounded-2xl p-4">
+                            <span class="inline-block bg-orange-100 text-orange-900 font-display font-bold text-xs px-2.5 py-0.5 rounded-md border border-orange-400 mb-1">Poin 1</span>
+                            <h3 class="font-display font-bold text-lg text-slate-900">Rasio Bagian terhadap Bagian</h3>
+                            <p class="text-sm sm:text-base font-semibold text-slate-700 mt-1">
+                                Membandingkan satu kelompok dengan kelompok lain (contoh: <strong>cokelat : gula = 2 : 3</strong>).
+                            </p>
+                        </div>
+
+                        <div class="bg-white border-2 border-slate-800 rounded-2xl p-4">
+                            <span class="inline-block bg-sky-100 text-sky-900 font-display font-bold text-xs px-2.5 py-0.5 rounded-md border border-sky-400 mb-1">Poin 2</span>
+                            <h3 class="font-display font-bold text-lg text-slate-900">Rasio Bagian terhadap Keseluruhan</h3>
+                            <p class="text-sm sm:text-base font-semibold text-slate-700 mt-1">
+                                Membandingkan satu kelompok dengan total semua kelompok (contoh: <strong>apel : seluruh buah = 2 : 7</strong>).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kolom 2: Aturan Operasi & Strategi -->
+                    <div class="bg-amber-50 border-3 border-slate-800 rounded-3xl p-5 space-y-4">
+                        <div class="bg-brand-orange text-white font-display font-bold text-lg px-4 py-2 rounded-xl border-2 border-slate-800 text-center">
+                            Kolom 2: Aturan Operasi & Langkah Hitung
+                        </div>
+
+                        <div class="bg-white border-2 border-slate-800 rounded-2xl p-4">
+                            <span class="inline-block bg-emerald-100 text-emerald-900 font-display font-bold text-xs px-2.5 py-0.5 rounded-md border border-emerald-400 mb-1">Poin 3</span>
+                            <h3 class="font-display font-bold text-lg text-slate-900">Perkalian atau Pembagian Sama</h3>
+                            <p class="text-sm sm:text-base font-semibold text-slate-700 mt-1">
+                                Gunakan operasi <strong>perkalian atau pembagian</strong> dengan bilangan yang sama pada kedua sisi (<strong>bukan</strong> penjumlahan/pengurangan).
+                            </p>
+                        </div>
+
+                        <div class="bg-white border-2 border-slate-800 rounded-2xl p-4">
+                            <span class="inline-block bg-purple-100 text-purple-900 font-display font-bold text-xs px-2.5 py-0.5 rounded-md border border-purple-400 mb-1">Poin 4</span>
+                            <h3 class="font-display font-bold text-lg text-slate-900">Cari Nilai 1 Bagian</h3>
+                            <p class="text-sm sm:text-base font-semibold text-slate-700 mt-1">
+                                Jika diketahui jumlah keseluruhan, <strong>jumlahkan angka rasio terlebih dahulu</strong> untuk mencari nilai 1 bagian.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aktivitas Lisan -->
+                <div class="bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl">🗣️</span>
+                        <p class="font-bold text-sm sm:text-base text-slate-800">
+                            <strong>Tantangan Bicara:</strong> Coba jelaskan kembali aturan perkalian dan pembagian pada rasio dengan bahasamu sendiri kepada teman sebangku atau gurumu sebelum lanjut ke Kuis (H12)!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H12 KUIS SOAL 1: PILIHAN TUNGGAL
+        // ==========================================
+        function selectH11(opt) {
+            state.quiz.q1Choice = opt;
+            renderApp();
+        }
+        function checkH11() {
+            if (!state.quiz.q1Choice) return;
+            state.quiz.q1Status = state.quiz.q1Choice === 'B' ? 'correct' : 'wrong';
+            renderApp();
+        }
+        function resetH11() {
+            state.quiz.q1Choice = null;
+            state.quiz.q1Status = null;
+            renderApp();
+        }
+
+        function renderH11() {
+            const options = [
+                { key: 'A', label: '40 gram' },
+                { key: 'B', label: '80 gram' },
+                { key: 'C', label: '100 gram' },
+                { key: 'D', label: '500 gram' }
+            ];
+
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="bg-brand-emerald text-white font-display font-bold text-sm px-3.5 py-1 rounded-xl border-2 border-slate-800">
+                        Soal Kuis 1 / 3 • Pilihan Tunggal
+                    </span>
+                    <span class="text-sm font-bold text-slate-600">Skor Kuis Sementara: ${getQuizScore()} / 3</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Pertanyaan -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <p class="font-bold text-lg sm:text-xl text-slate-900 leading-relaxed bg-sky-50 border-2 border-sky-300 rounded-2xl p-4">
+                            “Rasio banyak tepung terigu dan mentega untuk membuat adonan kue kering adalah <strong>5 : 2</strong>. Jika ibu menggunakan <strong>200 gram tepung terigu</strong>, berapa gram mentega yang dibutuhkan?”
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${options.map(o => `
+                                <button onclick="selectH11('${o.key}')" class="btn-tactile p-3.5 rounded-2xl border-3 border-slate-800 font-bold text-base sm:text-lg flex items-center gap-3 cursor-pointer ${state.quiz.q1Choice === o.key ? 'bg-amber-300 ring-4 ring-amber-400/40' : 'bg-slate-50 hover:bg-amber-50'}">
+                                    <span class="w-8 h-8 rounded-xl bg-white border-2 border-slate-800 font-display font-bold flex items-center justify-center">${o.key}</span>
+                                    <span>${o.label}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button onclick="checkH11()" ${!state.quiz.q1Choice ? 'disabled' : ''} class="btn-tactile bg-brand-blue disabled:opacity-50 text-white font-display font-bold text-base sm:text-lg px-6 py-2.5 rounded-xl border-2 border-slate-800 shadow-btn-blue cursor-pointer">
+                                Periksa Jawaban
+                            </button>
+                            ${state.quiz.q1Status ? `
+                                <button onclick="resetH11()" class="btn-tactile bg-slate-200 text-slate-800 font-display font-bold text-base px-5 py-2.5 rounded-xl border-2 border-slate-800 cursor-pointer">
+                                    Coba Lagi
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Visual SVG Timbangan Dapur Tepung : Mentega = 5 : 2 -->
+                    <div class="lg:col-span-5 bg-brand-cream border-2 border-slate-800 rounded-2xl p-4">
+                        <svg viewBox="0 0 320 230" class="w-full h-auto max-h-56 mx-auto" role="img" aria-label="Ilustrasi timbangan dapur dengan rasio Tepung berbanding Mentega sama dengan 5 banding 2">
+                            <path d="M 75 200 L 245 200 L 225 145 L 95 145 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                            <circle cx="160" cy="172" r="20" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                            <line x1="160" y1="172" x2="170" y2="160" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/>
+                            <rect x="152" y="122" width="16" height="23" fill="#94A3B8" stroke="#1E293B" stroke-width="2.5"/>
+                            <path d="M 45 102 L 275 102 L 255 122 L 65 122 Z" fill="#FDE047" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                            
+                            <text x="105" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#0369A1">Tepung (5)</text>
+                            ${[0,1,2,3,4].map(i => `
+                                <rect x="${52 + i*22}" y="44" width="22" height="54" fill="url(#pat-wave)" stroke="#1E293B" stroke-width="2"/>
+                            `).join('')}
+
+                            <text x="235" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">Mentega (2)</text>
+                            ${[0,1].map(i => `
+                                <rect x="${192 + i*38}" y="44" width="38" height="54" fill="url(#pat-dots)" stroke="#1E293B" stroke-width="2"/>
+                            `).join('')}
+
+                            <text x="160" y="222" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="15" fill="#1E293B">Tepung : Mentega = 5 : 2</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Umpan Balik Kuis 1 -->
+                ${state.quiz.q1Status === 'correct' ? `
+                    <div class="bg-emerald-100 border-2 border-emerald-700 text-emerald-950 rounded-2xl p-4 font-bold text-sm sm:text-base">
+                        ✅ “Tepat! 5 bagian tepung = 200 gram, artinya setiap bagian dikali 40 (5 × 40 = 200). Maka mentega juga dikali 40: 2 × 40 = 80 gram.”
+                    </div>
+                ` : ''}
+                ${state.quiz.q1Status === 'wrong' ? `
+                    <div class="bg-rose-100 border-2 border-rose-700 text-rose-950 rounded-2xl p-4 font-bold text-sm sm:text-base space-y-2">
+                        <p>⚠️ “Kurang tepat. Cari tahu terlebih dahulu 5 dikali berapa agar menjadi 200 (200 ÷ 5), lalu kalikan angka tersebut dengan 2. Tekan Coba Lagi atau pelajari kembali materi Rasio Bagian terhadap Bagian (H06).”</p>
+                        <button onclick="goToPage(6)" class="btn-tactile bg-white border-2 border-slate-800 text-slate-800 text-xs sm:text-sm px-3.5 py-1.5 rounded-xl font-display font-bold">
+                            📖 Pelajari Kembali Materi H06
+                        </button>
+                    </div>
+                ` : ''}
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H13 KUIS SOAL 2: BENAR ATAU SALAH
+        // ==========================================
+        function selectH12(opt) {
+            state.quiz.q2Choice = opt;
+            renderApp();
+        }
+        function checkH12() {
+            if (!state.quiz.q2Choice) return;
+            state.quiz.q2Status = state.quiz.q2Choice === 'Salah' ? 'correct' : 'wrong';
+            renderApp();
+        }
+        function resetH12() {
+            state.quiz.q2Choice = null;
+            state.quiz.q2Status = null;
+            renderApp();
+        }
+
+        function renderH12() {
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="bg-brand-emerald text-white font-display font-bold text-sm px-3.5 py-1 rounded-xl border-2 border-slate-800">
+                        Soal Kuis 2 / 3 • Benar atau Salah
+                    </span>
+                    <span class="text-sm font-bold text-slate-600">Skor Kuis Sementara: ${getQuizScore()} / 3</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 space-y-2">
+                            <p class="font-bold text-base sm:text-lg text-slate-900">
+                                Di dalam sebuah kotak mainan terdapat <strong>8 bola merah (M)</strong> dan <strong>12 bola putih (P)</strong>. Perhatikan pernyataan berikut:
+                            </p>
+                            <p class="bg-white border-2 border-slate-800 rounded-xl p-3.5 font-display font-bold text-lg sm:text-xl text-brand-blue">
+                                “Rasio banyak bola merah terhadap seluruh bola di dalam kotak adalah 2 : 3.”
+                            </p>
+                            <p class="font-bold text-base text-slate-800">Apakah pernyataan tersebut Benar atau Salah?</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <button onclick="selectH12('Benar')" class="btn-tactile p-4 rounded-2xl border-3 border-slate-800 font-display font-bold text-lg sm:text-xl flex items-center justify-center gap-2 cursor-pointer ${state.quiz.q2Choice === 'Benar' ? 'bg-emerald-300 ring-4 ring-emerald-400/40' : 'bg-slate-50 hover:bg-emerald-50'}">
+                                <span>⭕</span>
+                                <span>Benar</span>
+                            </button>
+                            <button onclick="selectH12('Salah')" class="btn-tactile p-4 rounded-2xl border-3 border-slate-800 font-display font-bold text-lg sm:text-xl flex items-center justify-center gap-2 cursor-pointer ${state.quiz.q2Choice === 'Salah' ? 'bg-rose-300 ring-4 ring-rose-400/40' : 'bg-slate-50 hover:bg-rose-50'}">
+                                <span>❌</span>
+                                <span>Salah</span>
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button onclick="checkH12()" ${!state.quiz.q2Choice ? 'disabled' : ''} class="btn-tactile bg-brand-blue disabled:opacity-50 text-white font-display font-bold text-base sm:text-lg px-6 py-2.5 rounded-xl border-2 border-slate-800 shadow-btn-blue cursor-pointer">
+                                Periksa Jawaban
+                            </button>
+                            ${state.quiz.q2Status ? `
+                                <button onclick="resetH12()" class="btn-tactile bg-slate-200 text-slate-800 font-display font-bold text-base px-5 py-2.5 rounded-xl border-2 border-slate-800 cursor-pointer">
+                                    Coba Lagi
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Visual SVG Kotak Mainan: 8 Bola M & 12 Bola P -->
+                    <div class="lg:col-span-5 bg-brand-cream border-2 border-slate-800 rounded-2xl p-4">
+                        <svg viewBox="0 0 320 220" class="w-full h-auto max-h-56 mx-auto" role="img" aria-label="Kotak mainan berisi 8 bola berlabel huruf M dan 12 bola berlabel huruf P">
+                            <rect x="15" y="15" width="290" height="175" rx="16" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                            ${Array.from({length: 8}).map((_, i) => {
+                                const col = i % 4;
+                                const row = Math.floor(i / 4);
+                                const cx = 52 + col * 36;
+                                const cy = 48 + row * 36;
+                                return `
+                                    <circle cx="${cx}" cy="${cy}" r="15" fill="url(#pat-diagonal)" stroke="#1E293B" stroke-width="2.2"/>
+                                    <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="13" fill="#7C2D12">M</text>
+                                `;
+                            }).join('')}
+
+                            ${Array.from({length: 12}).map((_, i) => {
+                                const col = i % 6;
+                                const row = Math.floor(i / 6);
+                                const cx = 52 + col * 42;
+                                const cy = 122 + row * 38;
+                                return `
+                                    <circle cx="${cx}" cy="${cy}" r="15" fill="#F1F5F9" stroke="#1E293B" stroke-width="2.2"/>
+                                    <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="13" fill="#1E293B">P</text>
+                                `;
+                            }).join('')}
+
+                            <text x="235" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#9A3412">8 Bola M</text>
+                            <text x="235" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">12 Bola P</text>
+                            <text x="160" y="210" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#1E293B">Kotak Mainan (8 Merah, 12 Putih)</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Umpan Balik Kuis 2 -->
+                ${state.quiz.q2Status === 'correct' ? `
+                    <div class="bg-emerald-100 border-2 border-emerald-700 text-emerald-950 rounded-2xl p-4 font-bold text-sm sm:text-base">
+                        ✅ “Benar sekali! Pernyataan tersebut SALAH karena 2 : 3 adalah rasio bola merah terhadap bola putih (8 : 12). Rasio bola merah terhadap seluruh bola (20 bola) adalah 8 : 20, yang jika disederhanakan (÷ 4) menjadi 2 : 5.”
+                    </div>
+                ` : ''}
+                ${state.quiz.q2Status === 'wrong' ? `
+                    <div class="bg-rose-100 border-2 border-rose-700 text-rose-950 rounded-2xl p-4 font-bold text-sm sm:text-base space-y-2">
+                        <p>⚠️ “Hati-hati! Perhatikan kata ‘terhadap seluruh bola’. Hitung dulu jumlah semua bola (8 + 12), lalu bandingkan dengan 8 bola merah. Tekan Coba Lagi atau pelajari kembali materi Rasio Bagian terhadap Keseluruhan (H07).”</p>
+                        <button onclick="goToPage(7)" class="btn-tactile bg-white border-2 border-slate-800 text-slate-800 text-xs sm:text-sm px-3.5 py-1.5 rounded-xl font-display font-bold">
+                            📖 Pelajari Kembali Materi H07
+                        </button>
+                    </div>
+                ` : ''}
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H14 KUIS SOAL 3: ISIAN SINGKAT
+        // ==========================================
+        function checkH13() {
+            const raw = document.getElementById('h13-input').value.trim();
+            state.quiz.q3Input = raw;
+            const normalized = raw.replace(/\./g, '').replace(/,/g, '');
+            if (normalized === '24000') {
+                state.quiz.q3Status = 'correct';
+            } else if (normalized === '18000') {
+                state.quiz.q3Status = 'wrong_rina';
+            } else {
+                state.quiz.q3Status = 'wrong';
+            }
+            renderApp();
+        }
+        function resetH13() {
+            state.quiz.q3Input = '';
+            state.quiz.q3Status = null;
+            renderApp();
+        }
+
+        function renderH13() {
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="bg-brand-emerald text-white font-display font-bold text-sm px-3.5 py-1 rounded-xl border-2 border-slate-800">
+                        Soal Kuis 3 / 3 • Isian Singkat
+                    </span>
+                    <span class="text-sm font-bold text-slate-600">Skor Kuis Sementara: ${getQuizScore()} / 3</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 space-y-2">
+                            <p class="font-bold text-base sm:text-lg text-slate-900 leading-relaxed">
+                                “Uang saku Rina dan Sinta memiliki rasio <strong>3 : 4</strong>. Jika jumlah uang saku mereka berdua adalah <strong>Rp42.000,00</strong>, berapakah uang saku <strong>Sinta</strong>?”
+                            </p>
+                            <p class="text-xs sm:text-sm font-bold text-sky-900 bg-white border border-sky-300 rounded-lg px-3 py-2">
+                                📓 Tuliskan jawabanmu dalam angka saja pada kotak di bawah ini (contoh: 15000), lalu gambarkan model batangnya di buku tugasmu!
+                            </p>
+                        </div>
+
+                        <div class="bg-amber-50 border-2 border-slate-800 rounded-2xl p-4 flex flex-wrap items-center gap-3">
+                            <label for="h13-input" class="font-display font-bold text-lg text-slate-900">Uang Saku Sinta = Rp</label>
+                            <input id="h13-input" type="text" inputmode="numeric" value="${state.quiz.q3Input}" placeholder="24000" class="w-40 h-12 px-4 text-center font-display font-bold text-xl border-2 border-slate-800 rounded-xl bg-white focus:ring-4 focus:ring-sky-300">
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button onclick="checkH13()" class="btn-tactile bg-brand-blue text-white font-display font-bold text-base sm:text-lg px-6 py-2.5 rounded-xl border-2 border-slate-800 shadow-btn-blue cursor-pointer">
+                                Periksa Jawaban
+                            </button>
+                            ${state.quiz.q3Status ? `
+                                <button onclick="resetH13()" class="btn-tactile bg-slate-200 text-slate-800 font-display font-bold text-base px-5 py-2.5 rounded-xl border-2 border-slate-800 cursor-pointer">
+                                    Coba Lagi
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Visual SVG Dua Dompet Rina (3 bagian) dan Sinta (4 bagian) -->
+                    <div class="lg:col-span-5 bg-brand-cream border-2 border-slate-800 rounded-2xl p-4">
+                        <svg viewBox="0 0 320 220" class="w-full h-auto max-h-56 mx-auto" role="img" aria-label="Ilustrasi dua dompet uang saku Rina 3 bagian dan Sinta 4 bagian dengan total Rp42.000">
+                            <g transform="translate(15, 25)">
+                                <rect x="0" y="0" width="135" height="135" rx="16" fill="#EFF6FF" stroke="#1E293B" stroke-width="2.5"/>
+                                <text x="67" y="26" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="15" fill="#1D4ED8">Dompet Rina</text>
+                                ${[0,1,2].map(i => `
+                                    <rect x="${20 + i*32}" y="45" width="32" height="45" fill="url(#pat-vert)" stroke="#1E293B" stroke-width="2"/>
+                                `).join('')}
+                                <text x="67" y="116" text-anchor="middle" font-size="13" font-weight="800" fill="#1E293B">3 bagian</text>
+                            </g>
+
+                            <g transform="translate(165, 25)">
+                                <rect x="0" y="0" width="140" height="135" rx="16" fill="#FDF2F8" stroke="#1E293B" stroke-width="2.5"/>
+                                <text x="70" y="26" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="15" fill="#BE185D">Dompet Sinta</text>
+                                ${[0,1,2,3].map(i => `
+                                    <rect x="${12 + i*29}" y="45" width="29" height="45" fill="url(#pat-cross)" stroke="#1E293B" stroke-width="2"/>
+                                `).join('')}
+                                <text x="70" y="116" text-anchor="middle" font-size="13" font-weight="800" fill="#1E293B">4 bagian</text>
+                            </g>
+
+                            <rect x="25" y="172" width="270" height="32" rx="10" fill="#FEF08A" stroke="#1E293B" stroke-width="2"/>
+                            <text x="160" y="193" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#1E293B">Jumlah Total = Rp42.000,00</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Umpan Balik Kuis 3 -->
+                ${state.quiz.q3Status === 'correct' ? `
+                    <div class="bg-emerald-100 border-2 border-emerald-700 text-emerald-950 rounded-2xl p-4 font-bold text-sm sm:text-base">
+                        ✅ “Luar biasa! Total bagian = 3 + 4 = 7 bagian. Nilai 1 bagian = Rp42.000 ÷ 7 = Rp6.000. Karena Sinta memiliki 4 bagian, uang saku Sinta = 4 × Rp6.000 = Rp24.000,00.”
+                    </div>
+                ` : ''}
+                ${state.quiz.q3Status === 'wrong_rina' ? `
+                    <div class="bg-amber-100 border-2 border-amber-700 text-amber-950 rounded-2xl p-4 font-bold text-sm sm:text-base">
+                        ⚠️ “Itu adalah uang saku Rina (3 bagian). Soal menanyakan uang saku Sinta (4 bagian). Tekan Coba Lagi.”
+                    </div>
+                ` : ''}
+                ${state.quiz.q3Status === 'wrong' ? `
+                    <div class="bg-rose-100 border-2 border-rose-700 text-rose-950 rounded-2xl p-4 font-bold text-sm sm:text-base space-y-2">
+                        <p>⚠️ “Jumlahkan dulu angka perbandingan Rina dan Sinta (3 + 4 = 7), lalu bagi Rp42.000 dengan 7 untuk mencari nilai 1 bagian. Tekan Coba Lagi atau pelajari kembali materi Penerapan Masalah Sehari-hari (H09).”</p>
+                        <button onclick="goToPage(9)" class="btn-tactile bg-white border-2 border-slate-800 text-slate-800 text-xs sm:text-sm px-3.5 py-1.5 rounded-xl font-display font-bold">
+                            📖 Pelajari Kembali Materi H09
+                        </button>
+                    </div>
+                ` : ''}
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H15 REFLEKSI
+        // ==========================================
+        function saveReflection() {
+            state.reflection.q1 = document.getElementById('ref-q1').value;
+            state.reflection.q2 = document.getElementById('ref-q2').value;
+            state.reflection.saved = true;
+            renderApp();
+        }
+
+        function renderH14() {
+            const prevPred = state.h05Choice
+                ? `${state.h05Choice}${state.h05Reason ? ` — Alasan: "${state.h05Reason}"` : ''}`
+                : 'Belum memilih prediksi pada halaman Pemantik (H05).';
+
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8 space-y-6">
+                <!-- Kotak Pengingat Prediksi Awal H05 -->
+                <div class="bg-amber-100 border-3 border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900">📌 Pengingat Prediksi Awalmu (H05):</span>
+                        <p class="font-bold text-base sm:text-lg text-slate-900 mt-0.5">${prevPred}</p>
+                    </div>
+                    <button onclick="goToPage(5)" class="btn-tactile shrink-0 bg-white border-2 border-slate-800 text-xs sm:text-sm font-display font-bold px-3 py-1.5 rounded-xl">
+                        Lihat H05
+                    </button>
+                </div>
+
+                <!-- Pertanyaan Refleksi 1 -->
+                <div class="space-y-2">
+                    <label for="ref-q1" class="block font-display font-bold text-lg text-slate-900">
+                        1. Lihat kembali prediksimu di halaman awal tentang resep es cokelat. Apakah jawaban atau alasanmu sekarang berubah? Jelaskan mengapa!
+                    </label>
+                    <textarea id="ref-q1" rows="3" oninput="state.reflection.q1 = this.value" placeholder="Tuliskan refleksi perubahan pemahamanmu di sini..." class="w-full p-3.5 rounded-2xl border-2 border-slate-800 font-semibold text-slate-800 focus:ring-4 focus:ring-purple-200">${state.reflection.q1}</textarea>
+                </div>
+
+                <!-- Pertanyaan Refleksi 2 -->
+                <div class="space-y-2">
+                    <label for="ref-q2" class="block font-display font-bold text-lg text-slate-900">
+                        2. Buatlah satu contoh masalah sehari-hari di rumah atau di sekolah yang menggunakan rasio bagian terhadap bagian atau rasio bagian terhadap keseluruhan, lalu tuliskan cara menyelesaikannya!
+                    </label>
+                    <textarea id="ref-q2" rows="4" oninput="state.reflection.q2 = this.value" placeholder="Contoh soal ceritamu & cara menyelesaikannya..." class="w-full p-3.5 rounded-2xl border-2 border-slate-800 font-semibold text-slate-800 focus:ring-4 focus:ring-purple-200">${state.reflection.q2}</textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="saveReflection()" class="btn-tactile bg-brand-purple text-white font-display font-bold text-base sm:text-lg px-6 py-3 rounded-2xl border-2 border-slate-800 shadow-kid cursor-pointer">
+                        💾 Simpan Catatan Refleksi
+                    </button>
+                    ${state.reflection.saved ? `
+                        <span class="bg-emerald-100 border-2 border-emerald-700 text-emerald-900 font-bold text-sm px-4 py-2 rounded-xl">
+                            ✅ Catatan refleksimu sudah tersimpan! Siap ditunjukkan kepada guru.
+                        </span>
+                    ` : ''}
+                </div>
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H16 REFERENSI
+        // ==========================================
+        function renderH15() {
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid p-5 sm:p-8 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="bg-slate-800 text-white p-3 rounded-2xl font-display font-bold text-xl">📚</div>
+                    <div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">Referensi & Informasi Produksi</h2>
+                        <p class="text-slate-600 font-semibold text-sm sm:text-base">Rujukan resmi kurikulum dan ketentuan penggunaan media pembelajaran.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-sky-50 border-2 border-slate-800 rounded-2xl p-5 space-y-2">
+                        <h3 class="font-display font-bold text-lg text-brand-blue">📖 Sumber Materi Ajar</h3>
+                        <ul class="list-disc list-inside space-y-1.5 font-semibold text-sm sm:text-base text-slate-800">
+                            <li>Buku Panduan Guru Matematika untuk SD/MI Kelas VI Kurikulum Merdeka, Kemendikbudristek.</li>
+                            <li>Buku Siswa Matematika untuk SD/MI Kelas VI Kurikulum Merdeka, Bab 2: Rasio, Subbab 3: Penerapan Rasio.</li>
+                            <li>Konteks Geopark Sumur Minyak Tua Teksas Wonocolo, Kabupaten Bojonegoro.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-amber-50 border-2 border-slate-800 rounded-2xl p-5 space-y-2">
+                        <h3 class="font-display font-bold text-lg text-amber-900">🏫 Pengembang & Lisensi Aset</h3>
+                        <p class="font-semibold text-sm sm:text-base text-slate-800">
+                            <strong>Pengembang Konten:</strong> SD Negeri Bubulan II<br>
+                            <strong>Jenjang / Fase:</strong> Kelas VI SD (Fase C)<br>
+                            <strong>Ketentuan Aset Visual:</strong> Seluruh ilustrasi vektor SVG dirancang orisinal berpola kontras tinggi dengan lisensi terbuka non-komersial untuk keperluan pendidikan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        // ==========================================
+        // H17 SELESAI & REKAP SKOR OTOMATIS
+        // ==========================================
+        function renderH16() {
+            const score = getQuizScore();
+            const q1Icon = state.quiz.q1Status === 'correct' ? '✅ Benar' : (state.quiz.q1Status ? '❌ Perlu Latihan' : '⏳ Belum Dijawab');
+            const q2Icon = state.quiz.q2Status === 'correct' ? '✅ Benar' : (state.quiz.q2Status ? '❌ Perlu Latihan' : '⏳ Belum Dijawab');
+            const q3Icon = state.quiz.q3Status === 'correct' ? '✅ Benar' : (state.quiz.q3Status ? '❌ Perlu Latihan' : '⏳ Belum Dijawab');
+
+            return `
+            <div class="bg-white rounded-3xl border-4 border-slate-800 shadow-kid-lg p-6 sm:p-10 text-center space-y-6">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-amber-300 border-3 border-slate-800 text-4xl shadow-kid mx-auto">
+                    🏆
+                </div>
+
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
+                    Selamat! Kamu Telah Menyelesaikan Belajar Hari Ini
+                </h2>
+
+                <p class="max-w-3xl mx-auto font-bold text-base sm:text-xl text-slate-700 leading-relaxed bg-sky-50 border-2 border-sky-300 rounded-2xl p-5">
+                    “Kamu sudah belajar menyelesaikan masalah sehari-hari menggunakan rasio bagian terhadap bagian dan rasio bagian terhadap keseluruhan dengan operasi perkalian dan pembagian. Jika masih ada bagian yang membingungkan, silakan buka kembali halaman materi atau diskusikan bersama gurumu!”
+                </p>
+
+                <!-- Rekap Skor Kuis Otomatis -->
+                <div class="max-w-2xl mx-auto bg-emerald-50 border-3 border-slate-800 rounded-3xl p-5 space-y-4">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pb-3 border-b-2 border-emerald-200">
+                        <h3 class="font-display font-bold text-xl text-emerald-950">📊 Rekap Skor Kuis Otomatis</h3>
+                        <span class="bg-brand-emerald text-white font-display font-bold text-lg px-4 py-1 rounded-xl border-2 border-slate-800">
+                            Skor: ${score} / 3 Benar
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+                        <div class="bg-white border-2 border-slate-800 rounded-xl p-3">
+                            <p class="text-xs font-extrabold text-slate-500">Soal 1 (H12)</p>
+                            <p class="font-bold text-sm text-slate-900 mt-0.5">${q1Icon}</p>
+                        </div>
+                        <div class="bg-white border-2 border-slate-800 rounded-xl p-3">
+                            <p class="text-xs font-extrabold text-slate-500">Soal 2 (H13)</p>
+                            <p class="font-bold text-sm text-slate-900 mt-0.5">${q2Icon}</p>
+                        </div>
+                        <div class="bg-white border-2 border-slate-800 rounded-xl p-3">
+                            <p class="text-xs font-extrabold text-slate-500">Soal 3 (H14)</p>
+                            <p class="font-bold text-sm text-slate-900 mt-0.5">${q3Icon}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Navigasi Penutup -->
+                <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                    <button onclick="goToPage(2)" class="btn-tactile bg-brand-blue text-white font-display font-bold text-base sm:text-lg px-7 py-3.5 rounded-2xl border-2 border-slate-800 shadow-btn-blue cursor-pointer">
+                        🏠 Kembali ke Menu (H02)
+                    </button>
+                    <button onclick="goToPage(5)" class="btn-tactile bg-brand-orange text-white font-display font-bold text-base sm:text-lg px-7 py-3.5 rounded-2xl border-2 border-slate-800 shadow-btn-orange cursor-pointer">
+                        🔄 Ulangi Materi (H05)
+                    </button>
+                </div>
+            </div>
+            `;
+        }
+
+        // Inisialisasi aplikasi saat halaman selesai dimuat
+        window.onload = function() {
+            renderApp();
+        };
+    </script>
+</body>
+</html>
